@@ -82,8 +82,8 @@
 
   const applyPreset = () => {
     $('form-eyebrow').textContent = 'Em preparação';
-    $('form-title').textContent = 'Vamos nos encontrar em breve.';
-    $('form-intro').textContent = 'O canal de contato e os cadastros ainda não estão abertos.';
+    $('form-title').textContent = 'A conversa ainda não abriu por aqui.';
+    $('form-intro').textContent = 'Estamos preparando o canal de contato e os cadastros. Por enquanto, você pode conhecer a proposta sem deixar seus dados.';
   };
 
   const openForm = (key, trigger) => {
