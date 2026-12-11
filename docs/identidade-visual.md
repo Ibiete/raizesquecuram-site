@@ -14,3 +14,7 @@ Implementação do guia oficial Raízes que Curam v1.0 enviado por Prema em 10/1
 ## Revisão de composição após avaliação de Prema
 
 Prema rejeitou a primeira aplicação por ficar muito abaixo das pranchas. A direção vigente é expressiva, próxima dos mockups: grandes faixas terracota com título creme, diagonais oliva, gravura em reserva ampliada nas bordas, fotografia ligada à faixa, cartões creme com recortes botânicos e transições curvas. O novo css/festival-flor.css é carregado por todas as páginas após a base. Primeiros blocos usam ff-opening / ff-hero-top / ff-hero-bottom; textos e fluxos aprovados permanecem iguais. Rodapé combina chamada terracota e navegação oliva. Camomila decorativa também derivada da prancha Papelaria. Esta revisão substitui a interpretação visual excessivamente contida da primeira aplicação, não os tokens oficiais.
+
+### Correção de encaixe do bloco inicial
+
+Após a crítica de Prema à desconexão entre curvas e plantas, a home passou a usar uma arte frontal SVG autocontida: home-curvas-integradas.svg. O campo terracota, as duas áreas oliva, suas linhas de contorno e as gravuras compartilham o mesmo viewBox. As gravuras de alecrim e hortelã ficam dentro de clipPaths idênticos às áreas oliva; não usar novamente manchas CSS e gravuras independentes. A flor tem contorno creme derivado da própria gravura, sem placa circular inventada. A composição móvel usa home-curvas-mobile.svg, com a decoração restrita à fotografia. A foto e a copy aprovadas foram preservadas.
