@@ -1,0 +1,142 @@
+/* Raízes que Curam — Festival em Flor / Guia de identidade visual 1.0.
+   Tokens oficiais; gravuras decorativas derivadas das pranchas fornecidas.
+   Conteúdo, marca original e fluxos preservados. */
+:root {
+  --paper:#F5E6CA;--paper-2:#F5E6CA;--paper-card:#F5E6CA;--cream:#F5E6CA;
+  --ink:#0F2E18;--text:#402107;--brown:#402107;--muted:#402107;
+  --terra:#833405;--terra-2:#833405;--green:#334822;--forest:#334822;--olive:#334822;
+  --night:#0F2E18;--night-2:#0F2E18;--gold:#F5E6CA;--gold-soft:#F5E6CA;
+  --line:rgba(64,33,7,.24);--serif:'Manrope',Arial,sans-serif;--body:'DM Sans',Arial,sans-serif;
+  --rq-beige:#F5E6CA;--rq-paper:#F5E6CA;--rq-ink:#402107;--rq-green:#334822;
+  --rq-olive:#334822;--rq-terra:#833405;--rq-gold:#F5E6CA;--rq-line:rgba(64,33,7,.24);
+  --rq-title:'Manrope',Arial,sans-serif;--rq-body:'DM Sans',Arial,sans-serif;
+  --header-h:104px;
+}
+body {background:var(--paper);font:400 18px/1.6 var(--body);color:var(--text)}
+h1,h2,h3,.title{font-family:var(--serif);font-weight:700}
+a{text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--terra);outline-offset:5px}
+.site-header{background:var(--paper);border-bottom:1px solid var(--line);backdrop-filter:none}
+.header-inner{min-height:104px;max-width:1320px;padding-block:16px;gap:32px}
+.brand{display:block;flex:none;padding:4px 12px 4px 0}
+.brand img{width:204px;height:auto;filter:none}
+.main-nav{gap:clamp(12px,1.3vw,20px)}
+.main-nav a{font:700 14px/1.4 var(--body);color:var(--ink)}
+.main-nav a::after{height:2px;background:var(--terra)}
+.main-nav a.btn{color:var(--cream)}
+.btn,.rq-int .rq-btn{font:700 16px/1.4 var(--body);border-radius:8px;min-height:52px;padding:14px 22px;gap:16px;box-shadow:none}
+.btn-forest,.btn-green,.rq-int .rq-btn.green{background:var(--forest);color:var(--cream)}
+.btn-terra{background:var(--terra);color:var(--cream)}
+.btn:hover,.rq-int .rq-btn:hover{transform:translateY(-2px);background:var(--night);color:var(--cream)}
+.rq-int{background:var(--paper);color:var(--text);font:400 18px/1.6 var(--body)}
+.rq-int .rq-wrap{width:min(1240px,calc(100% - 12vw));position:relative;z-index:1}
+.rq-int .rq-section{padding-block:96px;min-height:0;isolation:isolate;overflow:hidden}
+.rq-int .rq-section::before{opacity:.035;mix-blend-mode:multiply}
+.rq-int .rq-eyebrow{font:700 12px/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:1;margin-bottom:24px;display:flex;align-items:center;gap:14px;max-width:100%}
+.rq-int .rq-eyebrow::before{content:'';display:block;width:32px;height:3px;flex:none;background:var(--terra)}
+.rq-int h1,.rq-int h2,.rq-int h3{font-family:var(--rq-title);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+.rq-int h1{font-size:clamp(36px,4vw,56px);max-width:940px}
+.rq-int h2{font-size:clamp(30px,3.1vw,44px);max-width:980px}
+.rq-int h3,.rq-int .rq-item h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.025em;line-height:1.2}
+.rq-int em,.title em{font-style:normal;font-weight:700;color:var(--terra)}
+.rq-int .rq-lead{font-size:18px;line-height:1.6;margin-top:24px;max-width:70ch}
+.rq-int .rq-note{font-size:15px;line-height:1.6}
+.rq-int .rq-two{grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.rq-int .rq-feature-photo,.rq-int .rq-feature-photo.organic{height:460px;object-fit:cover;border-radius:72px 8px 72px 8px;box-shadow:14px 14px 0 var(--rq-terra);position:relative;z-index:1}
+/* Uma gravura dominante em espaço próprio, sem cobrir o texto ou as pessoas. */
+.rq-int .rq-section:has(.rq-two)::after{content:'';position:absolute;right:-36px;top:24px;width:clamp(190px,24vw,360px);height:340px;background:var(--terra);mask:url('/assets/identidade/gravura-flor.svg') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-flor.svg') center/contain no-repeat;z-index:0;pointer-events:none}
+.rq-int .rq-section:has(.rq-two) .rq-two{padding-right:26px}
+.rq-int .rq-section:has(.rq-two) .rq-feature-photo{margin-top:110px}
+.rq-int .rq-section:has(.rq-two) .rq-two>div{padding-right:8px}
+.rq-int .rq-green{background:var(--rq-green);color:var(--cream)}
+.rq-int .rq-terra{background:var(--terra);color:var(--cream)}
+.rq-int .rq-green h1,.rq-int .rq-green h2,.rq-int .rq-green h3,
+.rq-int .rq-terra h1,.rq-int .rq-terra h2,.rq-int .rq-terra h3,
+.rq-int .rq-green em,.rq-int .rq-terra em{color:var(--cream)}
+.rq-int .rq-green .rq-eyebrow::before,.rq-int .rq-terra .rq-eyebrow::before{background:var(--cream)}
+.rq-int .rq-green::before,.rq-int .rq-terra::before{mix-blend-mode:screen;opacity:.025}
+.rq-int .rq-green .rq-btn.green,.rq-int .rq-terra .rq-btn.green{background:var(--cream);color:var(--ink)}
+.rq-int .rq-green .rq-btn.green:hover,.rq-int .rq-terra .rq-btn.green:hover{background:var(--night);color:var(--cream);border-color:var(--cream)}
+.rq-int .rq-green .rq-grid-3,.rq-int .rq-terra .rq-grid-3{border-color:var(--cream)}
+.rq-int .rq-grid-3{gap:40px;counter-reset:card}
+.rq-int .rq-grid-spaced{margin-top:48px}
+.rq-int .rq-item{padding-top:24px;border-top:1px solid var(--rq-line);position:relative;counter-increment:card}
+.rq-int .rq-item::before{content:counter(card,decimal-leading-zero);font:700 12px/1 var(--body);letter-spacing:.08em;display:block;margin-bottom:24px}
+.rq-int .rq-item h3{margin-bottom:20px}
+.rq-int .rq-item p{font-size:17px;line-height:1.6}
+.rq-int .rq-item p a{display:inline-block;font-weight:700;margin-top:16px;text-decoration:underline}
+.rq-int .rq-green .rq-item,.rq-int .rq-terra .rq-item{border-color:rgba(245,230,202,.45)}
+.rq-int .rq-section:not(:has(.rq-two))>.rq-wrap>h2{max-width:930px}
+.rq-int .rq-section.rq-terra::after{content:'';position:absolute;right:-70px;top:28px;width:230px;height:230px;background:var(--cream);mask:url('/assets/identidade/gravura-alecrim.svg') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-alecrim.svg') center/contain no-repeat;pointer-events:none;opacity:.16;z-index:0}
+.rq-int .rq-section.rq-terra:has(.rq-grid-3)::after{top:0}
+.rq-int .rq-section#seu-lugar::after{background:var(--green);mask-image:url('/assets/identidade/gravura-hortela.svg');-webkit-mask-image:url('/assets/identidade/gravura-hortela.svg');width:230px;height:260px;opacity:.9}
+/* O encerramento institucional usa apenas um apoio botânico, distante da leitura. */
+.site-footer{background:var(--night);color:var(--cream);padding:88px 0 32px;isolation:isolate}
+.site-footer::before{content:'';position:absolute;width:250px;height:320px;left:-90px;top:12px;background:var(--cream);mask:url('/assets/identidade/gravura-hortela.svg') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-hortela.svg') center/contain no-repeat;pointer-events:none;opacity:.65;z-index:0}
+.site-footer .deco,.footer-divider,.footer-roots,.footer-sign img{display:none}
+.site-footer .wrap{max-width:1160px}
+.site-footer .eyebrow{font:700 12px/1.5 var(--body);letter-spacing:.12em;color:var(--cream)}
+.site-footer .title{font:700 clamp(30px,3.4vw,48px)/1.15 var(--serif);color:var(--cream);letter-spacing:-.035em}
+.site-footer .title em{color:var(--cream)}
+.site-footer .lead{font:400 18px/1.6 var(--body);color:var(--cream);max-width:640px}
+.footer-top{padding-bottom:48px;border-bottom:1px solid rgba(245,230,202,.3)}
+.footer-cols{gap:40px;margin-top:48px;grid-template-columns:1.2fr 1fr 1fr 1.3fr}
+.footer-brand img{width:180px;filter:none}
+.footer-cols h3{font:700 12px/1.5 var(--body);letter-spacing:.1em;color:var(--cream)}
+.footer-cols h3::after{border-color:var(--cream)}
+.footer-cols a,.footer-cols li button{font:400 16px/1.5 var(--body);color:var(--cream)}
+.footer-cols a:hover,.footer-cols li button:hover{text-decoration:underline;color:var(--cream)}
+.footer-contact{font-size:16px;line-height:1.6;color:var(--cream)}
+.btn-outline-gold{border-color:var(--cream);color:var(--cream);background:transparent}
+.footer-bottom{border-top:1px solid rgba(245,230,202,.3);padding-top:28px;margin-top:48px;font-size:14px;line-height:1.6}
+.footer-legal a,.footer-naiian{color:var(--cream)}
+.footer-sign{font-size:14px;line-height:1.6}
+.footer-naiian{opacity:1;font-size:12px}
+.form-dialog{background:var(--cream);color:var(--text);border-radius:12px;border:1px solid var(--terra)}
+.interest-form h2{font:700 30px/1.2 var(--serif);color:var(--ink)}
+.interest-form .eyebrow{font:700 12px/1.4 var(--body);letter-spacing:.12em;color:var(--terra)}
+.form-close{color:var(--ink)}
+.form-intro{font:400 17px/1.6 var(--body)}
+.legal{background:var(--cream);padding-block:80px 96px}
+.legal .wrap{max-width:840px}
+.legal h1{font:700 clamp(36px,4vw,52px)/1.15 var(--serif);color:var(--ink);letter-spacing:-.035em}
+.legal h2{font:700 25px/1.2 var(--serif);color:var(--ink);margin-top:40px}
+.legal p,.legal li{font:400 18px/1.6 var(--body)}
+.legal .note{font-size:15px;font-style:normal;color:var(--text)}
+@media(max-width:1180px){.header-inner{gap:20px}.main-nav{gap:12px}.main-nav a{font-size:13px}.brand img{width:180px}.rq-int .rq-two{gap:40px}}
+@media(max-width:980px){
+  .header-inner{min-height:92px}.menu-toggle{display:block}.main-nav{display:none;background:var(--paper);padding:12px 6vw 24px;border-bottom:1px solid var(--line)}
+  .main-nav.is-open{display:flex}.main-nav a{font-size:16px;line-height:1.5;padding:14px 0;border-color:var(--line)}
+  .main-nav .btn{padding:14px 22px}.brand img{width:180px}
+  .rq-int .rq-grid-3{gap:32px}.rq-int .rq-two{gap:32px}
+  .footer-cols{gap:32px;grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  .rq-int .rq-wrap{width:calc(100% - 12vw)}
+  .rq-int .rq-section{padding-block:64px!important;min-height:0!important}
+  .rq-int h1{font-size:clamp(36px,6.5vw,48px)}.rq-int h2{font-size:clamp(30px,5.5vw,40px)}
+  .rq-int .rq-two{grid-template-columns:1fr;gap:40px}
+  .rq-int .rq-section:has(.rq-two) .rq-two{padding-right:0}
+  .rq-int .rq-section:has(.rq-two) .rq-two>div{padding-right:0}
+  .rq-int .rq-section:has(.rq-two)::after{top:auto;bottom:24px;right:-36px;width:220px;height:240px}
+  .rq-int .rq-section:has(.rq-two) .rq-feature-photo{margin:0;width:calc(100% - 40px);height:380px;border-radius:48px 6px 48px 6px;box-shadow:10px 10px 0 var(--terra)}
+  .rq-int .rq-grid-3{grid-template-columns:1fr;gap:40px}
+  .rq-int .rq-item h3{max-width:620px}.rq-int .rq-item p{max-width:65ch}
+  .rq-int .rq-grid-spaced{margin-top:40px}.rq-int .rq-item::before{margin-bottom:20px}
+  .site-footer{padding-top:64px}.site-footer::before{display:none}
+}
+@media(max-width:500px){
+  :root{--header-h:92px}.header-inner{padding:14px 6vw;min-height:92px}.brand{padding:4px 8px 4px 0}.brand img{width:170px}
+  .rq-int h1{font-size:36px}.rq-int h2{font-size:30px}.rq-int h3,.rq-int .rq-item h3{font-size:24px}
+  .rq-int .rq-eyebrow{font-size:11px;letter-spacing:.09em;gap:10px;margin-bottom:24px}
+  .rq-int .rq-lead{font-size:17px;line-height:1.6;margin-top:24px}
+  .rq-int .rq-section:has(.rq-two) .rq-feature-photo{height:310px}
+  .rq-int .rq-section:has(.rq-two)::after{width:180px;height:210px;right:-28px;bottom:30px}
+  .rq-int .rq-btn{font-size:15px;padding:14px 18px}.rq-int .rq-button-row{margin-top:32px}
+  .rq-int .rq-section.rq-terra::after{width:150px;height:180px;right:-65px;opacity:.12}
+  .site-footer .wrap{width:88%}.footer-cols{grid-template-columns:1fr 1fr;gap:32px 24px}.footer-brand{grid-column:1/-1}.footer-brand img{width:160px}
+  .footer-cols>div:last-child{grid-column:1/-1}.footer-top{padding-bottom:32px}.footer-cols{margin-top:32px}
+  .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:24px;margin-top:32px}.footer-legal{text-align:left}.footer-sign{justify-content:flex-start}
+  .legal{padding-block:56px 64px}.legal h1{font-size:36px}.legal p,.legal li{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.rq-int .rq-btn{transition:none;transform:none!important}}
