@@ -69,10 +69,10 @@ a{text-underline-offset:4px;text-decoration-thickness:1px}
 .rq-int .rq-section:not(:has(.rq-two))>.rq-wrap>h2{max-width:930px}
 .rq-int .rq-section.rq-terra::after{content:'';position:absolute;right:-70px;top:28px;width:230px;height:230px;background:var(--cream);mask:url('/assets/identidade/gravura-alecrim.svg') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-alecrim.svg') center/contain no-repeat;pointer-events:none;opacity:.16;z-index:0}
 .rq-int .rq-section.rq-terra:has(.rq-grid-3)::after{top:0}
-.rq-int .rq-section#seu-lugar::after{background:var(--green);mask-image:url('/assets/identidade/gravura-hortela.svg');-webkit-mask-image:url('/assets/identidade/gravura-hortela.svg');width:230px;height:260px;opacity:.9}
+.rq-int .rq-section#seu-lugar::after{background:var(--green);mask-image:url('/assets/identidade/gravura-hortela.svg?v=3');-webkit-mask-image:url('/assets/identidade/gravura-hortela.svg?v=3');width:230px;height:260px;opacity:.9}
 /* O encerramento institucional usa apenas um apoio botânico, distante da leitura. */
 .site-footer{background:var(--night);color:var(--cream);padding:88px 0 32px;isolation:isolate}
-.site-footer::before{content:'';position:absolute;width:250px;height:320px;left:-90px;top:12px;background:var(--cream);mask:url('/assets/identidade/gravura-hortela.svg') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-hortela.svg') center/contain no-repeat;pointer-events:none;opacity:.65;z-index:0}
+.site-footer::before{content:'';position:absolute;width:250px;height:320px;left:-90px;top:12px;background:var(--cream);mask:url('/assets/identidade/gravura-hortela.svg?v=3') center/contain no-repeat;-webkit-mask:url('/assets/identidade/gravura-hortela.svg?v=3') center/contain no-repeat;pointer-events:none;opacity:.65;z-index:0}
 .site-footer .deco,.footer-divider,.footer-roots,.footer-sign img{display:none}
 .site-footer .wrap{max-width:1160px}
 .site-footer .eyebrow{font:700 12px/1.5 var(--body);letter-spacing:.12em;color:var(--cream)}
