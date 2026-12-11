@@ -81,9 +81,9 @@
   let lastTrigger = null;
 
   const applyPreset = () => {
-    $('form-eyebrow').textContent = 'Em preparação';
-    $('form-title').textContent = 'A conversa ainda não abriu por aqui.';
-    $('form-intro').textContent = 'Estamos preparando o canal de contato e os cadastros. Por enquanto, você pode conhecer a proposta sem deixar seus dados.';
+    $('form-eyebrow').textContent = 'Sobre esta prévia';
+    $('form-title').textContent = 'Este canal não recebe envios na prévia.';
+    $('form-intro').textContent = 'Esta versão permite avaliar os textos e a navegação. O canal de contato e o cadastro não estão conectados; nenhum dado é enviado.';
   };
 
   const openForm = (key, trigger) => {
