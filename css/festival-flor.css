@@ -121,3 +121,98 @@ body{background:var(--cream)}
 .rq-int .rq-section.rq-green::after,.rq-int .rq-section.rq-terra::after{clip-path:url('#ff-band-wave')}
 @media(max-width:800px){.ff-scene{height:330px}.ff-hero-bottom{background:linear-gradient(var(--terra) 0 65px,var(--cream) 65px)}}
 @media(max-width:500px){.ff-scene{height:280px}}
+
+/* 11/12 — movimento dos campos, gravuras inteiras e espaços de leitura. */
+:root{--header-h:134px}
+.header-inner{min-height:134px;padding-block:18px}
+.brand img{width:278px}
+.brand::before{inset:-40px -46px -66px -100vw;border-radius:0 0 52% 0}
+.main-nav{gap:16px}.main-nav a{font-size:13px}
+.ff-hero-top{padding-top:94px;padding-bottom:116px;min-height:440px}
+.ff-hero-top::before{height:118px;clip-path:path('M0 0H2200V20C1600 160 650 -40 0 100Z')}
+.ff-hero-top::after{display:none}
+.rq-int .ff-hero-top .rq-wrap{padding-left:19%;padding-right:27%;width:96%}
+.rq-int .ff-hero-top h1{font-size:clamp(44px,4.5vw,66px);max-width:840px}
+.rq-int .ff-botanical-hero{position:absolute;right:1.5%;top:18px;width:31%;height:calc(100% - 26px);max-width:500px;object-fit:contain;pointer-events:none;z-index:0}
+.ff-hero-bottom{padding-bottom:120px}
+.ff-scene{clip-path:url('#ff-photo-wave');margin-top:-76px;height:clamp(430px,38vw,550px)}
+.ff-scene::before{display:none}
+.ff-summary{position:relative;width:min(1040px,74%);margin:70px auto 0;gap:26px 80px;grid-template-columns:1.05fr 1fr;padding-left:40px}
+.rq-int .ff-summary-leaf{position:absolute;width:190px;max-width:none;height:220px;object-fit:contain;left:calc(-13vw - 8px);top:25px;pointer-events:none}
+.ff-summary::after{content:'';position:absolute;right:-12vw;bottom:-76px;width:170px;height:210px;background:var(--olive);mask:url('/assets/identidade/gravura-alecrim.svg') center/contain no-repeat;transform:rotate(-25deg);pointer-events:none}
+.ff-summary .rq-lead:nth-of-type(2){margin-top:28px}
+.ff-summary .rq-button-row{margin-top:10px;justify-self:start}
+/* Cada transição tem uma inflexão diferente; nenhuma invade o texto. */
+.rq-int .rq-section.rq-green,.rq-int .rq-section.rq-terra{padding-top:170px;padding-bottom:130px}
+.rq-int .rq-section.rq-green::after{height:100px;clip-path:url('#ff-wave-green')}
+.rq-int .rq-section.rq-terra::after{height:110px;clip-path:url('#ff-wave-terra')}
+.ff-section-herb{position:absolute;top:142px;left:24px;width:150px;height:210px;background:var(--cream);mask:url('/assets/identidade/gravura-hortela.svg?v=3') center/contain no-repeat;transform:rotate(-22deg);pointer-events:none}
+.rq-int .rq-green>.rq-wrap>.rq-eyebrow,.rq-int .rq-green>.rq-wrap>h2,.rq-int .rq-green>.rq-wrap>.rq-lead{margin-left:10%;max-width:860px}
+.rq-int .rq-green .rq-grid-3{gap:30px;margin-top:66px;align-items:start;padding-bottom:40px}
+.rq-int .rq-green .rq-item{border-radius:48px 20px 72px 24px;transform:rotate(-1deg)}
+.rq-int .rq-green .rq-item:nth-child(3n+2){margin-top:40px;border-radius:24px 66px 22px 48px;transform:rotate(.7deg)}
+.rq-int .rq-green .rq-item:nth-child(3n+3){margin-top:14px;border-radius:64px 28px 46px 22px;transform:rotate(-.5deg)}
+.rq-int .rq-green .rq-item::after{width:82px;height:86px;right:20px;top:18px}
+.rq-int .rq-green .rq-item:nth-child(3n+3)::after{mask-image:url('/assets/identidade/calendula-inteira.png')}
+.rq-int .rq-green .rq-item::before{margin-bottom:52px}
+.rq-int .rq-terra>.rq-wrap>.rq-eyebrow,.rq-int .rq-terra>.rq-wrap>h2,.rq-int .rq-terra>.rq-wrap>.rq-lead{margin-left:13%;max-width:850px}
+.rq-terra .ff-section-herb{left:auto;right:3%;top:60px;width:190px;height:240px;mask-image:url('/assets/identidade/gravura-alecrim.svg');transform:rotate(28deg)}
+.rq-int .rq-terra>.rq-wrap>h2{padding-right:8%}
+.rq-int .rq-terra .rq-grid-3{margin-top:62px;gap:40px;align-items:start;padding-right:4%}
+.rq-int .rq-terra .rq-item:nth-child(3n+2){margin-top:32px}.rq-int .rq-terra .rq-item:nth-child(3n+3){margin-top:64px}
+.rq-int .rq-section:has(.rq-two){padding-top:130px;padding-bottom:130px}
+.rq-int .rq-section:has(.rq-two) .rq-two{grid-template-columns:1.1fr 1fr;gap:70px}
+.rq-int .rq-section:has(.rq-two) .rq-two>div{padding-top:52px;padding-left:4%}
+.rq-int .rq-section:has(.rq-two) .rq-feature-photo{height:550px;border-radius:44% 55% 38% 48% / 40% 38% 55% 56%;transform:rotate(3deg)}
+.rq-int .rq-section:has(.rq-two)::after{display:block;content:'';top:38px;right:5%;width:170px;height:160px;background:var(--terra);mask:url('/assets/identidade/gravura-hortela.svg?v=3') center/contain no-repeat;transform:rotate(25deg);z-index:2;pointer-events:none}
+.rq-int .rq-section:not(.ff-opening):not(.rq-green):not(.rq-terra):not(:has(.rq-two))>.rq-wrap{padding-left:8%;padding-right:20%}
+.rq-int .rq-section:not(.ff-opening):not(.rq-green):not(.rq-terra):not(:has(.rq-two))::after{right:3%;width:190px;height:260px;bottom:25px;transform:rotate(-18deg)}
+/* A flor fica integral na área reservada à direita do encerramento. */
+.site-footer .footer-top{padding-top:120px;padding-bottom:140px}
+.site-footer .footer-top::before{clip-path:url('#ff-wave-footer')}
+.site-footer .footer-top::after{right:0;bottom:90px;width:250px;height:240px;mask-image:url('/assets/identidade/calendula-inteira.png');transform:rotate(12deg)}
+.site-footer .footer-top .title{width:65%;padding-left:4%}
+.site-footer .footer-top .eyebrow,.site-footer .footer-top .lead{margin-left:4%;width:60%}
+.ff-footer-herb{position:absolute;right:18%;bottom:12px;width:210px;height:200px;background:var(--cream);mask:url('/assets/identidade/gravura-hortela.svg?v=3') center/contain no-repeat;transform:rotate(-20deg);pointer-events:none}
+.footer-brand img{width:270px;padding:20px 24px;border-radius:0 0 60px 0}
+.legal h1{padding-right:28%;padding-top:110px;padding-bottom:100px}
+.legal h1::after{right:0;bottom:24px;width:185px;height:170px;mask-image:url('/assets/identidade/calendula-inteira.png')}
+@media(max-width:1250px){
+ .main-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:24px 6vw;background:var(--olive);border-bottom:1px solid #f5e6ca55;z-index:30}.main-nav.is-open{display:flex}.main-nav a{font-size:16px;padding:12px 0}.main-nav a.btn{align-self:start;padding-inline:24px}.menu-toggle{display:block;margin-left:auto}
+ .brand img{width:255px}.rq-int .ff-hero-top .rq-wrap{padding-left:17%;padding-right:30%}.rq-int .ff-hero-top h1{font-size:52px}.ff-summary{gap:28px 42px;width:76%;padding-left:20px}.ff-section-herb{width:110px;left:10px}.rq-int .rq-green .rq-item h3{font-size:24px}.rq-int .rq-section:has(.rq-two) .rq-two{gap:42px}
+}
+@media(max-width:980px){
+ .rq-int .rq-grid-3{grid-template-columns:1fr}.rq-int .rq-green .rq-item:nth-child(n){margin-top:0;transform:none;width:94%;padding:30px 115px 32px 30px}.rq-int .rq-green .rq-item:nth-child(2n){margin-left:6%;border-radius:48px 22px 64px 24px}.rq-int .rq-green .rq-item::before{margin-bottom:22px}.rq-int .rq-terra .rq-grid-3{gap:36px}.rq-int .rq-terra .rq-item:nth-child(n){margin-top:0}.rq-terra .ff-section-herb{right:2%;width:135px}
+ .ff-summary::after{width:125px;right:-11vw}.ff-section-herb{top:145px}.site-footer .footer-top::after{width:210px;height:210px}.ff-footer-herb{right:10%;width:170px}.rq-int .rq-section:has(.rq-two) .rq-feature-photo{height:450px}
+}
+@media(max-width:800px){
+ :root{--header-h:118px}.header-inner{min-height:118px;padding-block:16px}.brand img{width:220px}.brand::before{bottom:-38px;right:-30px;border-radius:0 0 58% 0}
+ .ff-hero-top{padding:84px 0 216px;min-height:0}.rq-int .ff-hero-top .rq-wrap{width:88%;padding:0}.rq-int .ff-hero-top h1{font-size:44px;max-width:620px}.ff-hero-top::before{height:70px;clip-path:url('#ff-wave-green')}
+ .rq-int .ff-botanical-hero{top:auto;right:3%;bottom:28px;width:210px;height:230px;object-fit:contain;object-position:right bottom}
+ .ff-scene{margin-top:-52px;height:330px}
+ .ff-summary{display:block;width:88%;padding:0 0 65px;margin-top:42px}.ff-summary .rq-lead:nth-of-type(2){margin-top:24px}.rq-int .ff-summary-leaf{width:110px;height:120px;top:auto;bottom:-32px;left:-8vw}.ff-summary::after{right:0;bottom:-28px;width:86px;height:120px;transform:rotate(22deg)}.ff-hero-bottom{padding-bottom:70px}
+ .rq-int .rq-section.rq-green,.rq-int .rq-section.rq-terra{padding-top:140px!important;padding-bottom:90px!important}.rq-int .rq-section.rq-green::after{height:65px}.rq-int .rq-section.rq-terra::after{height:70px}
+ .ff-section-herb{top:65px;left:auto;right:8%;width:90px;height:85px;transform:rotate(-25deg)}
+ .rq-int .rq-green>.rq-wrap>.rq-eyebrow,.rq-int .rq-green>.rq-wrap>h2,.rq-int .rq-green>.rq-wrap>.rq-lead,.rq-int .rq-terra>.rq-wrap>.rq-eyebrow,.rq-int .rq-terra>.rq-wrap>h2,.rq-int .rq-terra>.rq-wrap>.rq-lead{margin-left:0;padding-right:0}
+ .rq-int .rq-green .rq-grid-3{margin-top:40px;gap:24px;padding-bottom:0}.rq-int .rq-green .rq-item:nth-child(n){width:96%;padding:28px;margin-left:0}.rq-int .rq-green .rq-item:nth-child(2n){margin-left:4%}.rq-int .rq-green .rq-item::before{min-height:32px;margin-bottom:34px}.rq-int .rq-green .rq-item::after{width:72px;height:74px}
+ .rq-terra .ff-section-herb{top:58px;width:100px;height:96px;right:7%}.rq-int .rq-terra .rq-grid-3{padding-right:0;margin-top:36px}.rq-int .rq-terra .rq-item:nth-child(2n){margin-left:6%}
+ .rq-int .rq-section:has(.rq-two){padding-top:110px!important;padding-bottom:90px!important}.rq-int .rq-section:has(.rq-two) .rq-two{grid-template-columns:1fr;gap:60px}.rq-int .rq-section:has(.rq-two) .rq-two>div{padding:0}.rq-int .rq-section:has(.rq-two) .rq-feature-photo{height:360px;width:94%;margin-left:3%}.rq-int .rq-section:has(.rq-two)::after{top:auto;bottom:22px;right:5%;width:100px;height:110px}
+ .rq-int .rq-section:not(.ff-opening):not(.rq-green):not(.rq-terra):not(:has(.rq-two))>.rq-wrap{padding:0 0 70px}.rq-int .rq-section:not(.ff-opening):not(.rq-green):not(.rq-terra):not(:has(.rq-two))::after{display:block;width:100px;height:120px;right:6%;bottom:15px}
+ .site-footer .footer-top{padding-top:70px;padding-bottom:240px}.site-footer .footer-top .title{width:100%;padding-left:0;font-size:40px}.site-footer .footer-top .eyebrow,.site-footer .footer-top .lead{margin-left:0;width:100%;max-width:100%}.site-footer .footer-top::after{right:5%;bottom:70px;width:165px;height:155px}.ff-footer-herb{left:0;right:auto;bottom:56px;width:130px;height:140px}.footer-brand img{width:240px}
+ .legal h1{padding-right:0;padding-bottom:160px;padding-top:90px}.legal h1::after{width:130px;height:120px;right:8%;bottom:25px}
+}
+@media(max-width:500px){
+ .brand img{width:210px}.header-inner{padding-inline:6vw}.brand{padding-right:12px}.rq-int .ff-hero-top h1{font-size:38px}.ff-hero-top{padding-bottom:205px}.rq-int .ff-botanical-hero{width:195px;height:215px;bottom:22px}.ff-scene{height:280px}.ff-summary .rq-lead:first-of-type{font-size:21px}.rq-int .rq-green .rq-item h3{font-size:24px}.rq-int .rq-section:has(.rq-two) .rq-feature-photo{height:310px}.site-footer .footer-top .title{font-size:34px}.site-footer .footer-top::after{right:0;width:155px;height:145px}.ff-footer-herb{width:115px;height:130px}.legal h1{font-size:34px}
+}
+@media(max-width:500px){.header-inner{gap:12px}.main-nav{gap:12px}}
+
+/* Encaixes finais: campo botânico chega à borda e não vira placa solta. */
+.ff-hero-top{min-height:520px}
+.rq-int .ff-botanical-hero{right:0;top:0;height:100%;object-position:right top}
+.rq-terra .ff-section-herb{top:130px;width:145px;height:190px}
+@media(max-width:800px){.ff-hero-top{min-height:0}.rq-int .ff-botanical-hero{top:auto;bottom:26px;right:0;height:230px;object-position:right bottom}.rq-terra .ff-section-herb{top:65px;width:90px;height:85px}}
+@media(max-width:500px){.rq-int .ff-botanical-hero{height:215px;bottom:22px}.header-inner{gap:8px}}
+@media(max-width:800px){.ff-hero-top{padding-bottom:270px}.ff-summary{padding-bottom:120px}}
+@media(max-width:500px){.ff-hero-top{padding-bottom:265px}}
+.ff-hero-bottom{background:linear-gradient(var(--terra) 0 220px,var(--cream) 220px)}
+@media(max-width:800px){.ff-hero-bottom{background:linear-gradient(var(--terra) 0 120px,var(--cream) 120px)}}
