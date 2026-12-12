@@ -29,3 +29,11 @@ A landing anterior está na tag `v0-landing`.
 - Conteúdo: `src/rodape.json`. Estilo: `css/rodape.css` (cópia de `public/membros/rodape.css` do painel). Depois de mexer: `npm run build`.
 - A rede usa o MESMO json, guardado no painel em `tenant_settings["membros.rodape"]`. Mudou aqui, atualize lá (`rede-mapa/rodape-rede.ts`).
 - Apoio da FAPES, SEAMA e FUNDÁGUA é obrigatório pelo edital 02/2025 (item 17.1.d): não tirar nem alterar as logos.
+
+## Busca e medição
+- `src/config.json` é o ponto único: `url` (endereço oficial), `imagemCompartilhar` e `googleAnalytics`.
+- `npm run build` gera `robots.txt`, `sitemap.xml`, canonical e Open Graph em todas as páginas.
+- **Ligar o Google Analytics**: pôr o código `G-...` em `googleAnalytics` e rodar `npm run build`. Só então aparecem o aviso de consentimento (`js/medicao.js`) e o texto na política de privacidade; nada do Google carrega antes do aceite. Vazio = desligado.
+
+## Guardado (fora do ar)
+- `src/guardado/oficina-janeiro/`: oficina de janeiro, escondida em 12/12/2026. O `LEIA-ME.md` de lá diz como trazer de volta.

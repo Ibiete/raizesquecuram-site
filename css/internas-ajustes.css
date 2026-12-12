@@ -1,0 +1,6 @@
+/* Página Aprender: cartões das trilhas (desenho inteiro, sem corte) */
+.rq-int .rq-trilha{display:flex;flex-direction:column}
+.rq-int .rq-trilha img{height:auto;aspect-ratio:1400/860;border-radius:2px}
+.rq-int .rq-trilha .rq-trilha-n{font-size:14px;letter-spacing:.13em;text-transform:uppercase;margin-top:20px;color:var(--rq-gold)}
+.rq-int .rq-trilha ol{margin:10px 0 0;padding:0 0 0 22px;font-size:19px;line-height:1.35}
+.rq-int .rq-trilha li{padding:5px 0}
