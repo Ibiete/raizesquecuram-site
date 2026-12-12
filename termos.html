@@ -8,7 +8,8 @@
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Crimson+Pro:wght@400;600&display=swap" />
-  <link rel="stylesheet" href="/css/site.css?v=4" />
+  <link rel="stylesheet" href="/css/site.css?v=5" />
+  <link rel="stylesheet" href="/css/rodape.css?v=5" />
   <style>.legal{padding:60px 0 90px}.legal .wrap{max-width:760px}.legal h1{font-family:var(--serif);color:var(--brown);font-size:clamp(34px,4vw,48px);line-height:1.1;margin:0 0 10px}.legal h2{font-family:var(--serif);color:var(--green);font-size:25px;margin:34px 0 8px}.legal p,.legal li{font-size:19px}.legal .note{font-style:italic;color:var(--muted)}</style>
 </head>
 <body>
@@ -58,51 +59,48 @@
     <h2>Sair</h2>
     <p>Você pode se esconder do mapa na sua conta ou pedir a exclusão pelo WhatsApp (27) 3199-0120.</p>
   </div></main>
-  <footer class="site-footer" aria-labelledby="rodape-title">
-    <img class="deco deco-foot-esq" src="/assets/rodape-esq.webp" alt="" aria-hidden="true" loading="lazy" />
-    <img class="deco deco-foot-dir" src="/assets/rodape-dir.webp" alt="" aria-hidden="true" loading="lazy" />
-    <div class="wrap">
-      <div class="footer-top">
-        <p class="eyebrow eyebrow--gold eyebrow--center eyebrow--wide">Plantas · Pessoas · Territórios</p>
-        <h2 id="rodape-title" class="title title--xl title--center">O conhecimento <em>cria raízes</em> quando é compartilhado.</h2>
-        <p class="lead lead--center">Continue cultivando essa conexão com a gente.</p>
-        <img class="footer-divider" src="/assets/divisor-folha.webp" alt="" aria-hidden="true" loading="lazy" />
+  <footer class="rp">
+    <img class="rp-esq" src="/assets/rodape-esq.webp" alt="" aria-hidden="true" loading="lazy" /><img class="rp-dir" src="/assets/rodape-dir.webp" alt="" aria-hidden="true" loading="lazy" />
+    <div class="rp-in">
+      <div class="rp-top">
+        <p class="rp-eye">Plantas · Pessoas · Territórios</p>
+        <h2>O conhecimento <em>cria raízes</em> quando é compartilhado.</h2>
+        <p class="rp-lead">Continue cultivando essa conexão com a gente.</p>
+        <img class="rp-div" src="/assets/divisor-folha.webp" alt="" aria-hidden="true" loading="lazy" />
       </div>
-      <div class="footer-cols">
-        <div class="footer-brand">
-          <img src="/assets/logo-branca.webp" alt="Raízes que Curam — Plantas · Pessoas · Territórios" loading="lazy" width="560" height="529" />
-        </div>
-        <nav aria-label="Explore">
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="/raizes-que-curam/">Raízes que Curam</a></li>
-            <li><a href="/rede-de-agentes/">Rede de Agentes</a></li>
-            <li><a href="/aprender/">Aprender</a></li>
-            <li><a href="/multiplicar/">Multiplicar</a></li>
-            <li><a href="/festival/">Festival</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="Participe">
-          <h3>Participe</h3>
-          <ul>
-            <li><a href="/faca-parte/">Faça Parte</a></li>
-            <li><a href="/faca-parte/?perfil=parceiro">Seja um parceiro</a></li>
-            <li><button type="button" data-form="contato">Entre em contato</button></li>
-          </ul>
-        </nav>
+      <form class="rp-news" data-newsletter="https://painel.raizesquecuram.com/api/forms/raizesquecuram-newsletter/submit" data-ok="Inscrição feita. Obrigado por caminhar com a gente!">
+        <div><h3>Receba as novidades</h3><p>Plantas, encontros, oficinas e histórias da rede no seu e‑mail.</p></div>
         <div>
-          <h3>Contato</h3>
-          <p class="footer-contact">Fale com a equipe pelo formulário — respondemos por e-mail.</p>
-          <button class="btn btn-outline-gold btn-sm" type="button" data-form="contato">Enviar mensagem</button>
+          <div class="rp-campos">
+            <input name="name" aria-label="Seu nome" placeholder="Seu nome" autocomplete="name" required maxlength="120" />
+            <input name="email" type="email" aria-label="Seu e-mail" placeholder="Seu e-mail" autocomplete="email" required maxlength="160" />
+            <input class="rp-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit">Quero receber</button>
+          </div>
+          <label class="rp-ok"><input type="checkbox" required /> <span>Quero receber e-mails e aceito a <a href="/privacidade.html" target="_blank" rel="noopener">política de privacidade</a>. Posso sair quando quiser.</span></label>
+          <p class="rp-st" role="status" aria-live="polite"></p>
         </div>
+      </form>
+      <div class="rp-cols">
+        <div class="rp-logo"><img src="/assets/logo-branca.webp" alt="Raízes que Curam: Plantas, Pessoas, Territórios" loading="lazy" /></div>
+        <nav aria-label="O projeto"><h3>O projeto</h3><ul><li><a href="/raizes-que-curam/">Raízes que Curam</a></li><li><a href="/aprender/">Aprender</a></li><li><a href="/multiplicar/">Multiplicar</a></li><li><a href="/festival/">Festival</a></li></ul></nav>
+        <nav aria-label="A rede"><h3>A rede</h3><ul><li><a href="https://rede.raizesquecuram.com/mapa">Mapa</a></li><li><a href="https://rede.raizesquecuram.com/plantas">Guia de plantas</a></li><li><a href="/rede-de-agentes/">Rede de Agentes</a></li><li><a href="https://rede.raizesquecuram.com/criar-conta">Criar conta</a></li><li><a href="https://rede.raizesquecuram.com/entrar">Entrar</a></li></ul></nav>
+        <nav aria-label="Participe"><h3>Participe</h3><ul><li><a href="/faca-parte/">Faça parte</a></li><li><a href="/faca-parte/?perfil=parceiro">Seja um parceiro</a></li></ul></nav>
+        <nav aria-label="Contato"><h3>Contato</h3><ul><li><a href="/?contato=1" data-form="contato">Enviar mensagem</a></li><li><a href="https://wa.me/552731990120">WhatsApp (27) 3199-0120</a></li><li><a href="mailto:contato@raizesquecuram.com">contato@raizesquecuram.com</a></li></ul></nav>
       </div>
-      <img class="footer-roots" src="/assets/divisor-raiz.webp" alt="" aria-hidden="true" loading="lazy" />
-      <div class="footer-bottom">
-        <p>© Raízes que Curam · <span data-year>2026</span><br />Todos os direitos reservados.</p>
-        <p class="footer-legal"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos de uso</a></p>
-        <p class="footer-sign"><img src="/assets/ouro-broto.webp" alt="" aria-hidden="true" />Cuidar da terra.<br />Fortalecer quem cuida.<br />Multiplicar a cura.</p>
+      <section class="rp-apoio" aria-label="Apoio">
+        <h3>Apoio</h3>
+        <ul><li><img src="/assets/apoio-fapes.webp" alt="FAPES e Governo do Estado do Espírito Santo" loading="lazy" /></li><li><img src="/assets/apoio-seama.webp" alt="SEAMA, Secretaria de Meio Ambiente e Recursos Hídricos do Espírito Santo" loading="lazy" /></li><li><img src="/assets/apoio-fundagua.webp" alt="FUNDÁGUA, Fundo Estadual de Recursos Hídricos e Florestais do Espírito Santo" loading="lazy" /></li></ul>
+        <p>Projeto apoiado pela FAPES, pela SEAMA e pelo FUNDÁGUA, no Edital FAPES/SEAMA nº 02/2025, Negócios de Impacto Socioambiental (NISA).</p>
+      </section>
+      <img class="rp-raiz" src="/assets/divisor-raiz.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div class="rp-fim">
+        <div><p>Realização: Instituto Ibietê e ShivaShakti</p><p>ShivaShakti Práticas Integrativas Ltda · CNPJ 28.313.249/0001-76 · Marechal Floriano/ES</p><p>© <span data-year>2026</span> Raízes que Curam. Todos os direitos reservados.</p></div>
+        <p class="rp-sign"><img src="/assets/ouro-broto.webp" alt="" aria-hidden="true" loading="lazy" /><span><span>Cuidar da terra.</span><span>Fortalecer quem cuida.</span><span>Multiplicar a cura.</span></span></p>
       </div>
-      <p class="footer-naiian">Site gerenciado por <a href="https://naiian.one" target="_blank" rel="noopener">NAIIAN ONE</a></p>
+      <p class="rp-aviso">O conteúdo daqui é educativo e não substitui a orientação de profissionais de saúde.</p>
+      <p class="rp-legal"><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos de uso</a></p>
+      <p class="rp-selo">Site gerenciado por <a href="https://naiian.one" target="_blank" rel="noopener">NAIIAN ONE</a></p>
     </div>
   </footer>
   <!-- Formulário de interesse (todos os CTAs abrem aqui, com o interesse pré-selecionado) -->
@@ -138,6 +136,6 @@
       <button class="btn btn-terra btn-lg form-submit" type="submit">Enviar <span aria-hidden="true">→</span></button>
     </form>
   </dialog>
-  <script src="/js/site.js?v=4" defer></script>
+  <script src="/js/site.js?v=5" defer></script>
 </body>
 </html>

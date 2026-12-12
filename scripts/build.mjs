@@ -3,11 +3,12 @@
 // Os arquivos gerados são versionados (o Dockerfile só copia, sem Node).
 import fs from 'node:fs';
 import path from 'node:path';
+import { rodape } from './rodape.mjs';
 
 const root = path.resolve('.');
 const partial = (n) => fs.readFileSync(path.join(root, 'src/partials', `${n}.html`), 'utf8').replace(/\n$/, '');
-const parts = { header: partial('header'), footer: partial('footer'), 'form-dialog': partial('form-dialog') };
-const ASSET_VERSION = process.env.ASSET_VERSION || '4';
+const parts = { header: partial('header'), footer: rodape(root), 'form-dialog': partial('form-dialog') };
+const ASSET_VERSION = process.env.ASSET_VERSION || '5';
 
 for (const file of fs.readdirSync(path.join(root, 'src/pages'))) {
   const name = file.replace(/\.html$/, '');
@@ -18,7 +19,7 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages'))) {
   });
   // item de menu da página atual
   html = html.replace(`data-nav="${name}"`, `data-nav="${name}" aria-current="page"`);
-  html = html.replace(/(\/(?:css\/site\.css|js\/site\.js))\?v=\d+/g, `$1?v=${ASSET_VERSION}`);
+  html = html.replace(/(\/(?:css\/(?:site|rodape)\.css|js\/site\.js))\?v=\d+/g, `$1?v=${ASSET_VERSION}`);
   const out = name === 'index' ? 'index.html' : ['privacidade', 'termos'].includes(name) ? `${name}.html` : path.join(name, 'index.html');
   fs.mkdirSync(path.dirname(path.join(root, out)), { recursive: true });
   // o comentário vai depois do <!DOCTYPE> (antes dele o navegador cai em quirks mode)

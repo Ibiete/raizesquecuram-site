@@ -1,0 +1,64 @@
+{
+  "eyebrow": "Plantas · Pessoas · Territórios",
+  "heading": "O conhecimento *cria raízes* quando é compartilhado.",
+  "lead": "Continue cultivando essa conexão com a gente.",
+  "logo": "https://raizesquecuram.com/assets/logo-branca.webp",
+  "logoAlt": "Raízes que Curam: Plantas, Pessoas, Territórios",
+  "art": {
+    "left": "https://raizesquecuram.com/assets/rodape-esq.webp",
+    "right": "https://raizesquecuram.com/assets/rodape-dir.webp",
+    "divider": "https://raizesquecuram.com/assets/divisor-folha.webp",
+    "roots": "https://raizesquecuram.com/assets/divisor-raiz.webp",
+    "sprout": "https://raizesquecuram.com/assets/ouro-broto.webp"
+  },
+  "newsletter": {
+    "title": "Receba as novidades",
+    "text": "Plantas, encontros, oficinas e histórias da rede no seu e‑mail.",
+    "button": "Quero receber",
+    "endpoint": "https://painel.raizesquecuram.com/api/forms/raizesquecuram-newsletter/submit",
+    "privacyUrl": "https://raizesquecuram.com/privacidade.html",
+    "success": "Inscrição feita. Obrigado por caminhar com a gente!"
+  },
+  "columns": [
+    { "title": "O projeto", "links": [
+      { "label": "Raízes que Curam", "href": "https://raizesquecuram.com/raizes-que-curam/" },
+      { "label": "Aprender", "href": "https://raizesquecuram.com/aprender/" },
+      { "label": "Multiplicar", "href": "https://raizesquecuram.com/multiplicar/" },
+      { "label": "Festival", "href": "https://raizesquecuram.com/festival/" }
+    ] },
+    { "title": "A rede", "links": [
+      { "label": "Mapa", "href": "https://rede.raizesquecuram.com/mapa" },
+      { "label": "Guia de plantas", "href": "https://rede.raizesquecuram.com/plantas" },
+      { "label": "Rede de Agentes", "href": "https://raizesquecuram.com/rede-de-agentes/" },
+      { "label": "Criar conta", "href": "https://rede.raizesquecuram.com/criar-conta" },
+      { "label": "Entrar", "href": "https://rede.raizesquecuram.com/entrar" }
+    ] },
+    { "title": "Participe", "links": [
+      { "label": "Faça parte", "href": "https://raizesquecuram.com/faca-parte/" },
+      { "label": "Seja um parceiro", "href": "https://raizesquecuram.com/faca-parte/?perfil=parceiro" }
+    ] },
+    { "title": "Contato", "links": [
+      { "label": "Enviar mensagem", "href": "https://raizesquecuram.com/?contato=1", "form": "contato" },
+      { "label": "WhatsApp (27) 3199-0120", "href": "https://wa.me/552731990120" },
+      { "label": "contato@raizesquecuram.com", "href": "mailto:contato@raizesquecuram.com" }
+    ] }
+  ],
+  "support": {
+    "title": "Apoio",
+    "text": "Projeto apoiado pela FAPES, pela SEAMA e pelo FUNDÁGUA, no Edital FAPES/SEAMA nº 02/2025, Negócios de Impacto Socioambiental (NISA).",
+    "logos": [
+      { "src": "https://raizesquecuram.com/assets/apoio-fapes.webp", "alt": "FAPES e Governo do Estado do Espírito Santo" },
+      { "src": "https://raizesquecuram.com/assets/apoio-seama.webp", "alt": "SEAMA, Secretaria de Meio Ambiente e Recursos Hídricos do Espírito Santo" },
+      { "src": "https://raizesquecuram.com/assets/apoio-fundagua.webp", "alt": "FUNDÁGUA, Fundo Estadual de Recursos Hídricos e Florestais do Espírito Santo" }
+    ]
+  },
+  "realization": "Realização: Instituto Ibietê e ShivaShakti",
+  "company": "ShivaShakti Práticas Integrativas Ltda · CNPJ 28.313.249/0001-76 · Marechal Floriano/ES",
+  "copyright": "Raízes que Curam. Todos os direitos reservados.",
+  "notice": "O conteúdo daqui é educativo e não substitui a orientação de profissionais de saúde.",
+  "legal": [
+    { "label": "Privacidade", "href": "https://raizesquecuram.com/privacidade.html" },
+    { "label": "Termos de uso", "href": "https://raizesquecuram.com/termos.html" }
+  ],
+  "sign": ["Cuidar da terra.", "Fortalecer quem cuida.", "Multiplicar a cura."]
+}
