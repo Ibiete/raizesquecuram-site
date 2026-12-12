@@ -51,6 +51,7 @@
         if (!value) continue;
         if (el.name === 'nome') payload.name = value;
         else if (el.name === 'email') payload.email = value;
+        else if (el.name === 'telefone') payload.phone = value;
         else if (el.name === 'perfil') payload['Como quer participar'] = PROFILE_LABEL[value] || value;
         else if (el.name === 'mensagem' || el.name === 'resumo') payload.message = value;
         else {
@@ -65,7 +66,7 @@
       try {
         const res = await fetch(window.RQC_FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error(String(res.status));
-        status.textContent = 'Recebemos seu envio. Obrigado — em breve a equipe do Raízes que Curam fala com você.';
+        status.textContent = form.dataset.formOk || 'Recebemos seu envio. Obrigado — em breve a equipe do Raízes que Curam fala com você.';
         form.reset();
         if ($('#cadastro') && form.closest('#cadastro')) chooseProfile($('[name="perfil"]', form)?.value || 'aprendiz', false);
         window.RQC_TRACK?.('form_submit', { form: form.dataset.formKind });

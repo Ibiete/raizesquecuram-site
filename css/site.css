@@ -676,3 +676,12 @@ section { position: relative; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Aviso de medição (só existe quando o Analytics está ligado em src/config.json) */
+.medicao { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding: 18px 22px; background: var(--paper-card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 34px #3f1d1033; font-size: 18px; line-height: 1.35; }
+.medicao p { margin: 0; flex: 1 1 320px; }
+.medicao a { color: var(--terra); text-decoration: underline; }
+.medicao div { display: flex; gap: 10px; }
+.medicao .btn { width: auto; }
+
+.festival .divider-mark { margin-top: 34px; }
