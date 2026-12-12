@@ -1,0 +1,62 @@
+/* Rodapé completo: o MESMO arquivo é usado no portal (public/membros/rodape.css) e no site do cliente (css/rodape.css).
+   Cores por variáveis; quem quiser textura define --rp-bg. */
+.rp{--rp-ouro:#d6a24f;--rp-ouro2:#e7c88b;--rp-tx:#ebe2cc;--rp-serif:var(--m-title,var(--serif,Georgia,serif));position:relative;overflow:hidden;background:var(--rp-bg,var(--m-sec,#142012));color:var(--rp-tx);font-family:var(--m-body,var(--body,inherit));font-size:17px;line-height:1.45;padding:clamp(44px,5vw,70px) 0 26px}
+.rp *{box-sizing:border-box}
+.rp p,.rp h2,.rp h3,.rp ul{margin:0;padding:0}
+.rp ul{list-style:none}
+.rp a{color:inherit;text-underline-offset:3px}
+.rp :is(a,button,input):focus-visible{outline:3px solid var(--rp-ouro2);outline-offset:2px}
+.rp-in{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px}
+.rp-esq,.rp-dir{position:absolute;top:0;width:clamp(110px,15vw,250px);pointer-events:none}
+.rp-esq{left:-20px}.rp-dir{right:-20px}
+.rp-top{text-align:center;max-width:720px;margin:0 auto}
+.rp-eye{font-family:var(--rp-serif);text-transform:uppercase;letter-spacing:.22em;font-size:14px;color:var(--rp-ouro2)}
+.rp .rp-top h2{font-family:var(--rp-serif);font-weight:500;font-size:clamp(30px,3.9vw,50px);line-height:1.08;color:#fbf3e2;margin:12px 0 10px;text-wrap:balance}
+.rp-top em{color:var(--rp-ouro)}
+.rp-lead{font-size:19px}
+.rp-div{display:block;width:min(340px,80%);margin:14px auto 0}
+.rp h3{font-family:var(--rp-serif);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:15px;color:var(--rp-ouro2)}
+.rp-news{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px 36px;align-items:center;margin:36px 0 0;padding:24px 28px;border:1px solid #d6a24f66;border-radius:18px;background:#0000002e}
+.rp .rp-news h3{text-transform:none;letter-spacing:0;font-size:26px;line-height:1.15;color:#fbf3e2;margin-bottom:6px}
+.rp-campos{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px}
+.rp-campos input{width:100%;min-height:48px;border:1px solid #d6a24f80;border-radius:999px;padding:0 18px;font:inherit;background:#fbf5e6;color:#3f1d10}
+.rp-campos input::placeholder{color:#6f5645;opacity:1}
+.rp-campos button{min-height:48px;border:0;border-radius:999px;padding:0 26px;font:600 17px var(--rp-serif);cursor:pointer;color:#3f1d10;background:linear-gradient(180deg,#edc576,#d29f4c)}
+.rp-campos button:disabled{opacity:.7}
+.rp .rp-hp{position:absolute;left:-9999px;width:1px}
+.rp-ok{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:12px;cursor:pointer}
+.rp-ok input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--rp-ouro)}
+.rp-st{font-size:16px;color:var(--rp-ouro2)}
+.rp-st:not(:empty){margin-top:8px}
+.rp-cols{display:grid;grid-template-columns:1.1fr 1fr 1fr .85fr 1.35fr;gap:28px;margin-top:40px;align-items:start}
+.rp-logo img{display:block;width:min(180px,100%);height:auto}
+.rp-cols h3::after{content:"";display:block;width:30px;margin:10px 0 14px;border-top:1px solid var(--rp-ouro)}
+.rp-cols li a{display:inline-block;padding:4px 0;text-decoration:none;font-family:var(--rp-serif);font-size:18px;color:#f1e8d4;overflow-wrap:anywhere}
+.rp-cols li a:hover{color:var(--rp-ouro2);text-decoration:underline}
+.rp-apoio{margin-top:38px;padding:20px 26px 22px;border-radius:18px;background:#fff;color:#3b3a36;text-align:center}
+.rp .rp-apoio h3{color:#5a4a2c}
+.rp-apoio ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 52px;margin:14px 0 12px}
+.rp-apoio li{display:flex}
+.rp-apoio img{display:block;height:auto;width:auto;max-width:100%;max-height:68px}
+.rp-apoio li:last-child img{max-height:104px}
+.rp-apoio p{font-size:15px}
+.rp-raiz{display:block;width:100%;margin:22px 0 6px;opacity:.9}
+.rp-fim{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:16px;margin-top:20px}
+.rp-sign{flex:none;display:flex;gap:14px;align-items:center;line-height:1.3}
+.rp-sign img{width:52px;padding-right:14px;border-right:1px solid #d6a24f88}
+.rp-sign span span{display:block}
+.rp .rp-aviso{font-size:15px;margin-top:18px;text-align:center}
+.rp .rp-legal{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin-top:10px;font-size:16px}
+.rp .rp-selo{margin-top:16px;text-align:center;font-size:13px;opacity:.75}
+@media (max-width:980px){.rp-cols{grid-template-columns:repeat(2,1fr)}.rp-logo{grid-column:1/-1}.rp-logo img{margin:0 auto}.rp-news{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .rp-esq,.rp-dir{width:92px;opacity:.5}
+  .rp-in{padding:0 18px}
+  .rp-news{padding:20px 18px}
+  .rp-campos{grid-template-columns:1fr}
+  .rp-cols{gap:26px 18px}
+  .rp-cols li a{padding:6px 0}
+  .rp-cols nav:last-child{grid-column:1/-1}
+  .rp-fim{flex-direction:column;text-align:center}
+}
+@media print{.rp{display:none}}

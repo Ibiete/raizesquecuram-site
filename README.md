@@ -24,3 +24,8 @@ Todos os CTAs abrem o mesmo diálogo com o interesse pré-selecionado e enviam p
 `name`, `email`, `phone`, `message`; o resto entra na submissão/e-mail.
 
 A landing anterior está na tag `v0-landing`.
+
+## Rodapé (um só para site, mapa, plantas e rede)
+- Conteúdo: `src/rodape.json`. Estilo: `css/rodape.css` (cópia de `public/membros/rodape.css` do painel). Depois de mexer: `npm run build`.
+- A rede usa o MESMO json, guardado no painel em `tenant_settings["membros.rodape"]`. Mudou aqui, atualize lá (`rede-mapa/rodape-rede.ts`).
+- Apoio da FAPES, SEAMA e FUNDÁGUA é obrigatório pelo edital 02/2025 (item 17.1.d): não tirar nem alterar as logos.

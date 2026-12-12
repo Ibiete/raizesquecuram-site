@@ -166,5 +166,22 @@
     }
   });
 
+  // Newsletter do rodapé: mesmo formulário da rede (contato na lista "Newsletter" do painel).
+  document.querySelectorAll('[data-newsletter]').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.website) return; // honeypot
+    const st = f.querySelector('.rp-st'), bt = f.querySelector('button');
+    bt.disabled = true; st.textContent = 'Enviando…';
+    try {
+      const res = await fetch(f.dataset.newsletter, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), 'Consentimento LGPD': 'Sim: pediu para receber a newsletter e aceitou a política de privacidade', 'Página': location.hostname + location.pathname }) });
+      if (!res.ok) throw new Error(String(res.status));
+      f.reset(); st.textContent = f.dataset.ok;
+    } catch (err) { st.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; }
+    bt.disabled = false;
+  }));
+  // Link "Enviar mensagem" do rodapé da rede chega aqui com ?contato=1.
+  if (new URLSearchParams(location.search).has('contato')) openForm('contato');
+
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
