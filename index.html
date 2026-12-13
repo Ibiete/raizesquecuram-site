@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
   <link rel="preload" as="image" href="/assets/hero-calendula.webp" />
-  <link rel="stylesheet" href="/css/site.css?v=8" />
-  <link rel="stylesheet" href="/css/rodape.css?v=8" />
-  <link rel="stylesheet" href="/css/estilo-v2.css?v=8" />
+  <link rel="stylesheet" href="/css/site.css?v=9" />
+  <link rel="stylesheet" href="/css/rodape.css?v=9" />
+  <link rel="stylesheet" href="/css/estilo-v2.css?v=9" />
   <link rel="canonical" href="https://raizesquecuram.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Raízes que Curam" />
@@ -59,7 +59,11 @@
         <div class="hero-copy">
           <h1 id="hero-title">Tem muita coisa que não cabe em <em>um vaso.</em></h1>
           <p class="hero-lead">Um universo de conhecimentos, descobertas e possibilidades esperando para ser explorado.</p>
-          <a class="btn btn-terra" href="#revelacao" data-track="hero_explore">Explore esse universo <span aria-hidden="true">→</span></a>
+          <div class="hero-ctas">
+            <a class="btn btn-terra" href="#revelacao" data-track="hero_explore">Explore esse universo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-forest" href="https://rede.raizesquecuram.com/criar-conta" data-track="hero_criar_conta">Entrar para a rede <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-ctas__nota">A conta na rede é gratuita.</p>
           <div class="hero-themes">
             <img class="hero-themes__mark" src="/assets/v2/plantas/broto.webp" alt="" aria-hidden="true" />
             <ul>
@@ -74,11 +78,11 @@
 
     <!-- 02 · Revelação -->
     <section class="revelation" id="revelacao" aria-labelledby="revelacao-title">
-      <img class="deco deco-rev-dir" src="/assets/v2/plantas/ramo-folhas.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-rev-esq" src="/assets/v2/plantas/ramo-alecrim.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--esq deco-rev-esq" src="/assets/v2/plantas/arranjo-tigela-oleo.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--dir deco-rev-dir" src="/assets/v2/plantas/arranjo-pilao-creme.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap">
         <p class="eyebrow eyebrow--center">Olhe um pouco mais de perto</p>
-        <h2 id="revelacao-title" class="title title--center">Uma planta pode ser o começo de <em data-gira="muita coisa.|uma horta.|um ofício.|uma rede.|um cuidado.">muita coisa.</em></h2>
+        <h2 id="revelacao-title" class="title title--center">Uma planta pode ser o começo de <em class="escrita" data-escreve="muita coisa.|uma horta.|um ofício.|uma rede.|um cuidado.">muita coisa.</em></h2>
         <div class="discovery">
           <figure>
             <img src="/assets/fotos/fp-ervas-de-cha-nas-maos.webp" alt="Mãos segurando ervas frescas para chá" loading="lazy" />
@@ -103,17 +107,18 @@
         <h2 id="caminhos-title" class="title title--center">E você, <em>até onde quer ir?</em></h2>
         <p class="lead lead--center">Tem quem esteja começando a descobrir. Quem já fez das plantas medicinais parte do seu trabalho. E quem quer levar esse conhecimento ainda mais longe.</p>
         <div class="pathway-grid">
-          <article class="pathway">
+          <article class="pathway pathway--aprendiz">
+            <span class="perfil-tag">Aprendiz</span>
             <img src="/assets/fotos/mg-aprendiz-cheirando-erva.webp" alt="Mulher sente o aroma de um ramo de ervas" loading="lazy" />
             <div class="pathway__body">
               <p class="kicker">Aprendizes</p>
               <h3>Ainda não sabe por onde começar?</h3>
               <p>Aprenda a conhecer e cultivar plantas medicinais, com experiências que aproximam o conhecimento da sua vida.</p>
-              <a class="btn btn-terra" href="/aprender/" data-track="publico_aprendiz">Quero começar <span aria-hidden="true">→</span></a>
+              <a class="btn btn-terra" href="https://rede.raizesquecuram.com/criar-conta?perfil=aprender" data-track="publico_aprendiz">Quero começar <span aria-hidden="true">→</span></a>
             </div>
-            <img class="pathway__deco pathway__deco--calendula" src="/assets/v2/plantas/calendula.webp" alt="" aria-hidden="true" loading="lazy" />
           </article>
-          <article class="pathway">
+          <article class="pathway pathway--agente">
+            <span class="perfil-tag">Agente</span>
             <img src="/assets/fotos/mg-agricultor-hortela.webp" alt="Agricultor sorri segurando mudas de hortelã" loading="lazy" style="object-position:50% 48%" />
             <div class="pathway__body">
               <p class="kicker">Agentes</p>
@@ -121,17 +126,16 @@
               <p>Compartilhe sua trajetória, apresente sua atuação e faça parte do mapeamento de pessoas e iniciativas.</p>
               <a class="btn btn-forest" href="https://rede.raizesquecuram.com/criar-conta?perfil=trabalho" data-track="publico_agente">Coloque seu trabalho no mapa <span aria-hidden="true">→</span></a>
             </div>
-            <img class="pathway__deco pathway__deco--lavanda" src="/assets/v2/plantas/lavanda.webp" alt="" aria-hidden="true" loading="lazy" />
           </article>
-          <article class="pathway">
+          <article class="pathway pathway--multiplicador">
+            <span class="perfil-tag">Multiplicador</span>
             <img src="/assets/fotos/roda-sombra.webp" alt="Grupo em roda conversando à sombra das árvores" loading="lazy" />
             <div class="pathway__body">
               <p class="kicker">Multiplicadores</p>
               <h3>Quer que esse conhecimento chegue mais longe?</h3>
               <p>Conheça a proposta de formação para quem deseja compartilhar conhecimentos e desenvolver atividades em seu território.</p>
-              <a class="btn btn-terra" href="/multiplicar/" data-track="publico_multiplicador">Quero multiplicar <span aria-hidden="true">→</span></a>
+              <a class="btn btn-terra" href="https://rede.raizesquecuram.com/criar-conta?perfil=multiplicador" data-track="publico_multiplicador">Quero multiplicar <span aria-hidden="true">→</span></a>
             </div>
-            <img class="pathway__deco pathway__deco--camomila" src="/assets/v2/plantas/camomila.webp" alt="" aria-hidden="true" loading="lazy" />
           </article>
         </div>
         <p class="closing">O que começa como raiz, cresce como rede.</p>
@@ -156,20 +160,18 @@
           </ul>
         </div>
         <div class="network-visual">
-          <div class="guardias"><figure><img src="/assets/fotos/preparo-tintura.webp" alt="Mulher preparando uma tintura de plantas" loading="lazy" /><figcaption>Pesquisadoras e profissionais</figcaption></figure><figure><img src="/assets/fotos/senhora-cuia.webp" alt="Senhora sorrindo com uma cuia de barro" loading="lazy" /><figcaption>Raizeiras e guardiãs</figcaption></figure><figure><img src="/assets/fotos/agricultora-sorrindo.webp" alt="Agricultora ao lado de mudas" loading="lazy" /><figcaption>Cultivadores e agricultores</figcaption></figure><figure><img src="/assets/fotos/facilitadora-quadro.webp" alt="Facilitadora conversando com um grupo" loading="lazy" /><figcaption>Educadoras e facilitadores</figcaption></figure><figure><img src="/assets/fotos/produtor-estufa.webp" alt="Produtor numa estufa de mudas" loading="lazy" /><figcaption>Produtores de fitoterápicos</figcaption></figure><figure><img src="/assets/fotos/produtos-naturais.webp" alt="Produtos naturais feitos com plantas" loading="lazy" /><figcaption>Biocosméticos e produtos naturais</figcaption></figure></div>
+          <div class="guardias"><figure><img src="/assets/fotos/mg-preparo-tinturas.webp" alt="Mãos preparando tinturas de plantas medicinais em frascos" loading="lazy" /><figcaption>Pesquisadoras e profissionais</figcaption></figure><figure><img src="/assets/fotos/mg-senhora-ervas-campo.webp" alt="Senhora segurando ervas medicinais no campo" loading="lazy" /><figcaption>Raizeiras e guardiãs</figcaption></figure><figure><img src="/assets/fotos/agricultora-sorrindo.webp" alt="Agricultora ao lado de mudas" loading="lazy" /><figcaption>Cultivadores e agricultores</figcaption></figure><figure><img src="/assets/fotos/facilitadora-quadro.webp" alt="Facilitadora conversando com um grupo" loading="lazy" /><figcaption>Educadoras e facilitadores</figcaption></figure><figure><img src="/assets/fotos/ervas-secas-pacotes.webp" alt="Pacotes de ervas secas e potes de preparados naturais" loading="lazy" /><figcaption>Produtores de fitoterápicos</figcaption></figure><figure><img src="/assets/fotos/produtos-naturais.webp" alt="Produtos naturais feitos com plantas" loading="lazy" /><figcaption>Biocosméticos e produtos naturais</figcaption></figure></div>
           <figure class="network-map">
-            <img src="/assets/mapa-notebook.webp" alt="Mapa da Rede de Agentes num notebook, com busca, filtros por estado e área de atuação e pinos pelo Brasil" loading="lazy" width="1400" height="682" />
+            <img src="/assets/rede/mapa-notebook-real.webp" alt="Tela real do Mapa das plantas medicinais da rede, num notebook: busca, filtros por perfil e área de atuação e pessoas pelo Brasil" loading="lazy" width="1500" height="737" />
           </figure>
         </div>
         <div class="network-cards">
           <article class="paper-card">
-            <img class="paper-card__deco paper-card__deco--left" src="/assets/v2/plantas/canto-camomila.webp" alt="" aria-hidden="true" loading="lazy" />
             <h3>Quer descobrir?</h3>
             <p>Encontre pessoas e iniciativas por localidade, área de atuação e tipo de atividade. O mapa é para quem faz parte da rede, e a conta é gratuita.</p>
             <a class="btn btn-terra" href="https://rede.raizesquecuram.com/criar-conta" data-track="rede_explorar_mapa">Criar conta para ver o mapa <span aria-hidden="true">→</span></a>
           </article>
           <article class="paper-card">
-            <img class="paper-card__deco paper-card__deco--right" src="/assets/alecrim-dir.webp" alt="" aria-hidden="true" loading="lazy" />
             <h3>Já trabalha com plantas?</h3>
             <p>Apresente sua trajetória e faça parte da rede. Sua atuação pode inspirar e conectar mais pessoas.</p>
             <a class="btn btn-forest" href="https://rede.raizesquecuram.com/criar-conta?perfil=iniciativa" data-track="rede_cadastrar">Cadastrar minha iniciativa <span aria-hidden="true">→</span></a>
@@ -191,25 +193,25 @@
         <p class="lead lead--center">Ao criar sua conta, você entra num espaço vivo de aprendizagem e troca, que cresce com a participação de cada pessoa.</p>
         <div class="na-rede__grid">
           <article class="na-rede__card">
-            <img src="/assets/fotos/fp-ervas-medicinais-vista-de-cima.webp" alt="Ervas medicinais frescas sobre a mesa" loading="lazy" />
+            <img class="na-rede__tela" src="/assets/rede/tela-guia.webp" alt="Tela do Guia de plantas da rede, com fotos e nomes das plantas" loading="lazy" />
             <p class="na-rede__num"><b data-conta="515">515</b></p>
             <h3>plantas no Guia de Plantas</h3>
             <p>Fichas com nomes populares, cultivo, usos na tradição, cuidados e fontes. A própria rede ajuda a completar e validar.</p>
           </article>
           <article class="na-rede__card">
-            <img src="/assets/fotos/roda-cadernos.webp" alt="Pessoas em roda com cadernos e anotações" loading="lazy" />
+            <img class="na-rede__tela" src="/assets/rede/tela-biblioteca.webp" alt="Tela da Biblioteca da rede, com as coleções de materiais" loading="lazy" />
             <p class="na-rede__num"><b data-conta="60">60</b></p>
             <h3>conteúdos na Biblioteca</h3>
             <p>Cartilhas, pesquisas, leis e materiais abertos, em 5 coleções: fitoterapia, cultivo, PANC, políticas públicas e saberes tradicionais.</p>
           </article>
           <article class="na-rede__card">
-            <img src="/assets/fotos/plantio-mao.webp" alt="Mão plantando uma muda" loading="lazy" />
+            <img class="na-rede__tela" src="/assets/rede/tela-trilhas.webp" alt="Tela das Trilhas da rede, com as aulas e o progresso" loading="lazy" />
             <p class="na-rede__num"><b data-conta="18">18</b></p>
             <h3>aulas em 4 trilhas</h3>
             <p>Primeiros passos, horta medicinal em casa, da colheita ao pote e usar com cuidado. Cada trilha tem caderno para baixar.</p>
           </article>
           <article class="na-rede__card">
-            <img src="/assets/fotos/conversa-roda.webp" alt="Conversa em roda ao ar livre" loading="lazy" />
+            <img class="na-rede__tela" src="/assets/rede/tela-mapa.webp" alt="Tela do Mapa da rede, com pessoas e iniciativas pelo Brasil" loading="lazy" />
             <p class="na-rede__num"><b>Mapa</b></p>
             <h3>e comunidade</h3>
             <p>Encontre pessoas e iniciativas pelo Brasil, participe de grupos e encontros e acompanhe sua Colheita, a pontuação de quem participa.</p>
@@ -222,8 +224,10 @@
       </div>
     </section>
 
+    <!-- 04 · Perfis e Histórias: ESCONDIDO em 13/12/2026 (pedido do Shawã) até haver histórias reais autorizadas.
+         Para trazer de volta, tire o atributo hidden da seção abaixo. -->
     <!-- 04 · Perfis e Histórias -->
-    <section class="stories" id="historias" aria-labelledby="historias-title">
+    <section class="stories" id="historias" hidden aria-labelledby="historias-title">
       <img class="deco deco-stories" src="/assets/galho-topo.webp" alt="" aria-hidden="true" loading="lazy" />
       <img class="deco deco-stories-b" src="/assets/alecrim-esq.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap">
@@ -280,14 +284,14 @@
 
     <!-- 06 · Festival Online -->
     <section class="festival" id="festival" aria-labelledby="festival-title">
-      <img class="deco deco-fest-esq" src="/assets/v2/plantas/calendula.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-fest-dir" src="/assets/v2/plantas/lavanda.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--esq deco-fest-esq" src="/assets/v2/plantas/arranjo-tigela-balsamo.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--dir deco-fest-dir" src="/assets/v2/plantas/arranjo-pilao-sabonetes.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap festival-grid">
         <div class="festival-copy">
-          <p class="eyebrow eyebrow--rule-after">Festival online · Março de 2027</p>
+          <p class="festival-selo"><span>Festival Online</span><b>Março de 2027</b></p>
           <h2 id="festival-title" class="title title--xl festival-title"><span>Muitos saberes.</span> Um encontro que atravessa <em>territórios.</em></h2>
           <p class="lead">Um encontro para descobrir conhecimentos, conhecer diferentes perspectivas e ouvir pessoas que dedicam suas trajetórias ao universo das plantas medicinais.</p>
-          <p class="status-line"><img src="/assets/v2/plantas/broto.webp" alt="" aria-hidden="true" /> Programação em definição</p>
+          <p class="status-line"><img src="/assets/v2/plantas/broto.webp" alt="" aria-hidden="true" /> Faça parte da programação</p>
           <div class="btn-row">
             <a class="btn btn-terra" href="/festival/#participantes-festival" data-track="festival_participar"><em>Me avise quando abrir</em> <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="/festival/#propostas-festival" data-track="festival_propor">Quero propor uma atividade</a>
@@ -307,8 +311,6 @@
     <!-- 07 · Multiplicar -->
     <section class="multiply" id="multiplicar" aria-labelledby="multiplicar-title">
       <div class="multiply-photo" aria-hidden="true"><img src="/assets/fotos/roda-floresta.webp" alt="" loading="lazy" /></div>
-      <img class="deco deco-mult-a" src="/assets/v2/plantas/ramo-alecrim.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-mult-b" src="/assets/v2/plantas/camomila.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap">
         <div class="multiply-copy">
           <p class="eyebrow eyebrow--gold">Multiplicadores · Formação e oportunidades</p>
@@ -321,8 +323,8 @@
             <li><img src="/assets/v2/icones/dourado/semente-brotando.webp" alt="" />Desenvolver<br />iniciativas</li>
           </ul>
           <div class="cta-block">
-            <a class="btn btn-olive btn-lg" href="/multiplicar/#interesse-multiplicar" data-track="multiplicar_cta">Quero ser Multiplicador <span aria-hidden="true">→</span></a>
-            <p>Cadastre seu interesse para conhecer as próximas oportunidades de formação.</p>
+            <a class="btn btn-olive btn-lg" href="https://rede.raizesquecuram.com/criar-conta?perfil=multiplicador" data-track="multiplicar_cta">Quero ser Multiplicador <span aria-hidden="true">→</span></a>
+            <p>Crie sua conta gratuita na rede e acompanhe as próximas oportunidades de formação.</p>
           </div>
           <img class="gold-rule" src="/assets/v2/plantas/div-ervas.webp" alt="" aria-hidden="true" loading="lazy" />
           <p class="closing closing--light">Quando um saber circula, ele cria novas raízes.</p>
@@ -372,16 +374,15 @@
         </div>
       </div>
       <div class="how-foot">
-        <img src="/assets/raizes-2.webp" alt="" aria-hidden="true" loading="lazy" />
+        <img class="how-foot__guirlanda" src="/assets/v2/plantas/guirlanda-ervas-oleo.webp" alt="" aria-hidden="true" loading="lazy" />
         <p class="closing closing--sm">Cuidar da terra. Fortalecer quem cuida. Multiplicar a cura.</p>
       </div>
     </section>
 
     <!-- 10 · Faça parte -->
     <section class="join" id="faca-parte" aria-labelledby="faca-title">
-      <img class="deco deco-join-tl" src="/assets/v2/plantas/ramo-folhas.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-join-bl" src="/assets/v2/plantas/hortela.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-join-br" src="/assets/v2/plantas/alecrim.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--esq deco-join-bl" src="/assets/v2/plantas/arranjo-tigela-oleo.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img class="deco arranjo arranjo--dir deco-join-br" src="/assets/v2/plantas/arranjo-pilao-creme.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap wrap--narrow">
         <p class="eyebrow eyebrow--center eyebrow--lines">Faça parte · Seu caminho começa aqui</p>
         <h2 id="faca-title" class="title title--xl title--center">Tem um lugar para <em>você</em> nesse universo.</h2>
@@ -389,9 +390,9 @@
       </div>
       <div class="wrap">
         <div class="join-grid">
-          <a class="join-card" href="/aprender/" data-track="faca_aprender"><img src="/assets/v2/icones/aquarela/livro-com-broto.webp" alt="" /><strong>Quero aprender</strong><span>Dê os primeiros passos no universo das plantas medicinais.</span></a>
+          <a class="join-card" href="https://rede.raizesquecuram.com/criar-conta?perfil=aprender" data-track="faca_aprender"><img src="/assets/v2/icones/aquarela/livro-com-broto.webp" alt="" /><strong>Quero aprender</strong><span>Dê os primeiros passos no universo das plantas medicinais.</span></a>
           <a class="join-card" href="https://rede.raizesquecuram.com/criar-conta?perfil=trabalho" data-track="faca_agente"><img src="/assets/v2/icones/aquarela/cesto.webp" alt="" /><strong>Já trabalho com plantas medicinais</strong><span>Apresente sua trajetória e faça parte da Rede de Agentes.</span></a>
-          <a class="join-card" href="/multiplicar/" data-track="faca_multiplicar"><img src="/assets/v2/icones/aquarela/maos-com-broto.webp" alt="" /><strong>Quero multiplicar</strong><span>Conheça as oportunidades de formação e compartilhamento de saberes.</span></a>
+          <a class="join-card" href="https://rede.raizesquecuram.com/criar-conta?perfil=multiplicador" data-track="faca_multiplicar"><img src="/assets/v2/icones/aquarela/maos-com-broto.webp" alt="" /><strong>Quero multiplicar</strong><span>Conheça as oportunidades de formação e compartilhamento de saberes.</span></a>
           <a class="join-card" href="https://rede.raizesquecuram.com/criar-conta?perfil=apoiar" data-track="faca_apoiar"><img src="/assets/v2/icones/aquarela/mao-oferecendo-folha.webp" alt="" /><strong>Quero apoiar o projeto</strong><span>Descubra possibilidades de parceria e colaboração.</span></a>
         </div>
         <div class="center">
@@ -404,8 +405,6 @@
 
     <!-- 11 · Parceiros e Apoiadores -->
     <section class="partners" id="parceiros" aria-labelledby="parceiros-title">
-      <img class="deco deco-part-tl" src="/assets/v2/plantas/ramo-folhas.webp" alt="" aria-hidden="true" loading="lazy" />
-      <img class="deco deco-part-bl" src="/assets/v2/plantas/ramo-alecrim.webp" alt="" aria-hidden="true" loading="lazy" />
       <img class="deco deco-part-tr" src="/assets/galho-luz.webp" alt="" aria-hidden="true" loading="lazy" />
       <img class="deco deco-part-br" src="/assets/tigela-canto.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap partners-grid">
@@ -426,12 +425,12 @@
         <div class="partners-board">
           <p class="board-label">Realização</p>
           <div class="board-logos__row">
-            <a class="board-logo" href="https://ibiete.org" target="_blank" rel="noopener"><img src="/assets/v2/logos/ibiete-branco.webp" alt="Instituto Ibietê" width="600" height="292" loading="lazy" /></a>
+            <a class="board-logo" href="https://ibiete.org" target="_blank" rel="noopener"><img src="/assets/v2/logos/ibiete-creme.webp" alt="Instituto Ibietê" width="600" height="255" loading="lazy" /></a>
             <div class="board-logo"><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" width="600" height="300" loading="lazy" /></div>
-            <a class="board-logo" href="https://naiian.one" target="_blank" rel="noopener"><img src="/assets/v2/logos/naiian.webp" alt="NAIIAN ONE" width="600" height="176" loading="lazy" /><small>NAIIAN ONE</small></a>
+            <a class="board-logo board-logo--naiian" href="https://naiian.one" target="_blank" rel="noopener"><img src="/assets/v2/logos/naiian-vertical-creme.webp" alt="NAIIAN" width="420" height="286" loading="lazy" /></a>
           </div>
           <p class="board-label">Rede</p>
-          <a class="board-logo board-logo--raizes" href="/raizes-que-curam/"><img src="/assets/logo-branca.webp" alt="Raízes que Curam" width="640" height="560" loading="lazy" /></a>
+          <a class="board-logo board-logo--raizes" href="/raizes-que-curam/"><img src="/assets/v2/logos/raizes-creme.webp" alt="Raízes que Curam" width="560" height="530" loading="lazy" /></a>
           <p class="board-label">Apoio</p>
           <div class="board-apoio">
             <span><img src="/assets/v2/icones/dourado/pessoas.webp" alt="" aria-hidden="true" />Coletivos locais</span>
@@ -445,7 +444,6 @@
         <p class="closing closing--light closing--sm">Quando o cuidado se encontra, a transformação floresce.</p>
       </div>
     </section>
-    <p class="v2-creditos" style="font-size:13px;opacity:.7;text-align:center;margin:18px auto 26px;max-width:760px">Algumas fotos: imagem de Freepik no Freepik. As demais são de encontros do Instituto Ibietê, da Matriarquia e da Tenda Shakti, e do banco de imagens Magnific.</p>
 </main>
 
   <footer class="rp">
@@ -482,10 +480,11 @@
         <ul><li><img src="/assets/apoio-fapes.webp" alt="FAPES e Governo do Estado do Espírito Santo" loading="lazy" /></li><li><img src="/assets/apoio-seama.webp" alt="SEAMA, Secretaria de Meio Ambiente e Recursos Hídricos do Espírito Santo" loading="lazy" /></li><li><img src="/assets/apoio-fundagua.webp" alt="FUNDÁGUA, Fundo Estadual de Recursos Hídricos e Florestais do Espírito Santo" loading="lazy" /></li></ul>
         <p>Projeto apoiado pela FAPES, pela SEAMA e pelo FUNDÁGUA, no Edital FAPES/SEAMA nº 02/2025, Negócios de Impacto Socioambiental (NISA).</p>
       </section>
+      <p class="v2-creditos rp-creditos">Algumas fotos: imagem de Freepik no Freepik. As demais são de encontros do Instituto Ibietê, da Matriarquia e da Tenda Shakti, e do banco de imagens Magnific.</p>
       <div class="rp-fim">
         <div class="rp-real">
           <p class="rp-real__t">Realização</p>
-          <p class="rp-real__logos"><img src="/assets/v2/logos/ibiete-branco.webp" alt="Instituto Ibietê" loading="lazy" /><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" loading="lazy" /></p>
+          <p class="rp-real__logos"><img src="/assets/v2/logos/ibiete-creme.webp" alt="Instituto Ibietê" loading="lazy" /><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" loading="lazy" /></p>
           <p>ShivaShakti Práticas Integrativas Ltda · CNPJ 28.313.249/0001-76 · Marechal Floriano/ES</p>
           <p>© <span data-year>2026</span> Raízes que Curam. Todos os direitos reservados.</p>
         </div>
@@ -532,7 +531,7 @@
     </form>
   </dialog>
 
-  <script src="/js/site.js?v=8" defer></script>
-  <script src="/js/medicao.js?v=8" data-ga="G-MJVFZ8HY4S" defer></script>
+  <script src="/js/site.js?v=9" defer></script>
+  <script src="/js/medicao.js?v=9" data-ga="G-MJVFZ8HY4S" defer></script>
 </body>
 </html>

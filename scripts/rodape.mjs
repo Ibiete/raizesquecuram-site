@@ -46,7 +46,7 @@ ${f.columns.map((c) => `        <nav aria-label="${esc(c.title)}"><h3>${esc(c.ti
       <div class="rp-fim">
         <div class="rp-real">
           <p class="rp-real__t">Realização</p>
-          <p class="rp-real__logos"><img src="/assets/v2/logos/ibiete-branco.webp" alt="Instituto Ibietê" loading="lazy" /><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" loading="lazy" /></p>
+          <p class="rp-real__logos"><img src="/assets/v2/logos/ibiete-creme.webp" alt="Instituto Ibietê" loading="lazy" /><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" loading="lazy" /></p>
           <p>${esc(f.company)}</p>
           <p>© <span data-year>2026</span> ${esc(f.copyright)}</p>
         </div>

@@ -14,7 +14,7 @@ if (ga && !/^G-[A-Z0-9]+$/.test(ga)) throw new Error('googleAnalytics em src/con
 const medicao = ga ? `    <h2 id="medicao">Medição de visitas</h2>
     <p>Se você aceitar, usamos o Google Analytics para saber quantas pessoas visitam o site e quais páginas ajudam mais. Ele usa cookies e envia ao Google dados da visita. Se recusar, nada disso é carregado. <button type="button" class="btn btn-ghost btn-sm" data-medicao>Mudar minha escolha</button></p>` : '';
 const parts = { medicao, header: partial('header'), footer: rodape(root), 'form-dialog': partial('form-dialog') };
-const ASSET_VERSION = process.env.ASSET_VERSION || '8';
+const ASSET_VERSION = process.env.ASSET_VERSION || '9';
 
 const paginas = [];
 for (const file of fs.readdirSync(path.join(root, 'src/pages'))) {
@@ -24,6 +24,15 @@ for (const file of fs.readdirSync(path.join(root, 'src/pages'))) {
     if (!(key in parts)) throw new Error(`partial desconhecido: ${key} em ${file}`);
     return parts[key];
   });
+  // crédito das fotos (Freepik etc.): sai do fim da página e vai para o rodapé, logo depois do quadro Apoio
+  const cred = html.match(/[ \t]*<p class="v2-creditos"[^>]*>[\s\S]*?<\/p>\n?/);
+  if (cred) {
+    html = html.replace(cred[0], '');
+    const ap = html.indexOf('class="rp-apoio"');
+    if (ap < 0) throw new Error(`crédito de fotos sem rodapé em ${file}`);
+    const fim = html.indexOf('</section>', ap) + '</section>'.length;
+    html = html.slice(0, fim) + '\n      ' + cred[0].trim().replace(/<p class="v2-creditos"[^>]*>/, '<p class="v2-creditos rp-creditos">') + html.slice(fim);
+  }
   // item de menu da página atual
   html = html.replace(`data-nav="${name}"`, `data-nav="${name}" aria-current="page"`);
   if (ga) html = html.replace('</body>', `  <script src="/js/medicao.js?v=1" data-ga="${ga}" defer></script>\n</body>`);

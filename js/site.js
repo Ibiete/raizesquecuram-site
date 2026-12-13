@@ -214,6 +214,23 @@
     nums.forEach((n) => io.observe(n));
   }
 
+  // palavra escrita letra a letra (apaga e escreve a próxima, como à mão)
+  document.querySelectorAll('[data-escreve]').forEach((el) => {
+    const ps = el.dataset.escreve.split('|'); if (reduz || ps.length < 2) return;
+    let i = 0, txt = ps[0];
+    const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await espera(2200);
+      for (;;) {
+        while (txt.length) { txt = txt.slice(0, -1); el.textContent = txt || '\u200b'; await espera(45); }
+        await espera(260);
+        i = (i + 1) % ps.length; const alvo = ps[i];
+        for (let k = 1; k <= alvo.length; k++) { txt = alvo.slice(0, k); el.textContent = txt; await espera(85 + Math.random() * 70); }
+        await espera(2300);
+      }
+    })();
+  });
+
   // palavra que gira
   document.querySelectorAll('[data-gira]').forEach((el) => {
     const ps = el.dataset.gira.split('|'); let i = 0; if (reduz || ps.length < 2) return;

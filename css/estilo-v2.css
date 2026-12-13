@@ -249,3 +249,96 @@ html.mov .mv.is-vis { opacity: 1; transform: none; }
 @keyframes balanca { 0%, 100% { rotate: 0deg; } 50% { rotate: 2.2deg; } }
 html.mov :is(.deco, .pathway__deco, .v2-planta) { animation: balanca 7s ease-in-out infinite; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { .site-header.is-oculto { transform: none; } }
+
+/* ═════ Ajustes de 13/12/2026 (pedido do Shawã, prints 69 a 81) ═════ */
+/* 69 · capa: chamada para a rede e temas maiores */
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero-ctas__nota { margin: 10px 0 0; font-size: 15px; font-style: italic; color: var(--muted); }
+.hero-themes { max-width: 640px; }
+.hero-themes ul { gap: 22px; }
+@media (min-width: 901px) { .hero-themes ul { flex-wrap: nowrap; } }
+.hero-themes li { font-size: 15.5px; max-width: 200px; gap: 12px; letter-spacing: .07em; }
+.hero-themes img { width: 52px; height: 52px; }
+
+/* 71 · palavra escrita letra a letra, com cursor */
+.escrita { white-space: nowrap; }
+.escrita::after { content: ""; display: inline-block; width: 2px; height: .9em; margin-left: 3px; vertical-align: -.06em; background: currentColor; animation: cursor-pisca 1s steps(1) infinite; }
+@keyframes cursor-pisca { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .escrita::after { display: none; } }
+
+/* arranjos (tigela, óleo essencial, bálsamo, pilão, sabonetes) no lugar dos raminhos soltos */
+.arranjo { position: absolute; top: auto; bottom: 0; width: clamp(180px, 17vw, 320px); height: auto; opacity: 1; transform: none; z-index: 0; pointer-events: none; filter: drop-shadow(0 10px 14px #4a301f22); }
+.arranjo--esq { left: clamp(-30px, -1vw, 0px); }
+.arranjo--dir { right: clamp(-30px, -1vw, 0px); }
+html.mov .arranjo { animation: none; }
+.revelation { padding-bottom: clamp(120px, 12vw, 200px); }
+.revelation .deco-rev-esq, .revelation .deco-rev-dir { top: auto; bottom: 6px; transform: none; opacity: 1; }
+/* divisória com mudinha embaixo de cada frase: maior */
+.discovery figcaption::after { width: 220px; height: 40px; margin-top: 16px;
+  background: url("/assets/v2/plantas/broto.webp") center / 34px auto no-repeat, linear-gradient(var(--line), var(--line)) left 50% / 80px 1px no-repeat, linear-gradient(var(--line), var(--line)) right 50% / 80px 1px no-repeat; }
+/* transição leve para "E você, até onde quer ir?": a névoa das montanhas entra aos poucos */
+.pathways-bg { height: 640px;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 30%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 30%, #000 52%, transparent 100%); }
+
+/* 72 · três perfis com cor e etiqueta próprias */
+.pathway { --perfil: var(--terra); border-top: 5px solid var(--perfil); }
+.pathway--aprendiz { --perfil: #b4532a; }
+.pathway--agente { --perfil: #3e6a34; }
+.pathway--multiplicador { --perfil: #8a6116; }
+.pathway .kicker { color: var(--perfil); }
+.pathway .btn { background: var(--perfil); }
+.pathway .btn:hover { filter: brightness(1.1); }
+.pathway > .perfil-tag + img { width: 100%; aspect-ratio: 900 / 490; object-fit: cover; }
+.perfil-tag { position: absolute; top: 16px; left: 16px; z-index: 2; padding: 6px 16px 7px; border-radius: 999px; background: var(--perfil); color: #fff8ea;
+  font: 600 14px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 4px 12px #2a160d44; }
+
+/* 73 · faixa de retratos e notebook com a tela real do mapa */
+.guardias figure:nth-child(3) img { object-position: 50% 30%; }
+.network-visual .network-map { margin-left: 0; width: 104%; margin-top: 10px; }
+.areas { gap: 10px 14px; }
+@media (min-width: 981px) { .network-grid { column-gap: clamp(48px, 5vw, 80px); } }
+
+/* 74 · Dentro da rede: telas reais */
+.na-rede__card img.na-rede__tela { object-fit: cover; object-position: left top; border-bottom: 1px solid #d5c19c; background: #f6efdf; }
+
+/* 76 · Festival: selo maior */
+.festival-selo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 22px; font-family: var(--serif); }
+.festival-selo span { font-size: clamp(17px, 1.5vw, 21px); letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--terra); }
+.festival-selo b { font-weight: 600; font-size: clamp(18px, 1.6vw, 22px); color: #fbf3e2; background: var(--forest); padding: 7px 20px 9px; border-radius: 999px; letter-spacing: .04em; box-shadow: 0 6px 14px #2f412033; }
+.festival { padding-bottom: clamp(130px, 13vw, 220px); }
+.festival .deco-fest-esq, .festival .deco-fest-dir { top: auto; bottom: 8px; transform: none; width: clamp(180px, 17vw, 320px); }
+.festival .deco-fest-esq { left: clamp(-30px, -1vw, 0px); }
+.festival .deco-fest-dir { right: clamp(-30px, -1vw, 0px); }
+
+/* 78 · no lugar da faixa de raízes, uma guirlanda de ervas com tigela e óleo */
+.how-foot img.how-foot__guirlanda { width: min(880px, 86%); height: auto; margin: 6px auto 0; object-fit: contain; opacity: 1; display: block; }
+
+/* 79 · Faça parte: arranjos nos cantos de baixo */
+.join { padding-bottom: clamp(140px, 13vw, 220px); }
+.join .deco-join-bl, .join .deco-join-br { top: auto; bottom: 10px; transform: none; width: clamp(180px, 17vw, 320px); }
+.join .deco-join-bl { left: clamp(-30px, -1vw, 0px); }
+.join .deco-join-br { right: clamp(-30px, -1vw, 0px); }
+
+/* 80 · Realização: logos em creme (como o ShivaShakti) e NAIIAN vertical */
+.board-logo--naiian img { max-height: 92px; }
+
+/* 81 · crédito das fotos no rodapé, depois do Apoio */
+.rp .rp-creditos { max-width: 820px; margin: 20px auto 0; padding: 0 16px; font-size: 13.5px; line-height: 1.45; text-align: center; color: inherit; opacity: .78; }
+
+@media (max-width: 720px) {
+  .arranjo { width: 150px; }
+  .revelation, .festival, .join { padding-bottom: 120px; }
+  .hero-themes li { font-size: 14px; }
+  .hero-themes img { width: 44px; height: 44px; }
+  .perfil-tag { font-size: 12.5px; }
+}
+/* páginas internas: arranjos no lugar dos raminhos soltos */
+.v2-arranjo { transform: none !important; filter: drop-shadow(0 10px 14px #4a301f22); }
+html.mov .v2-arranjo { animation: none; }
+/* quadro de logos sempre por cima do galho decorativo */
+.partners-board { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  .festival, .join { padding-bottom: 170px; }
+  .festival .arranjo, .join .arranjo { width: 150px; }
+}
