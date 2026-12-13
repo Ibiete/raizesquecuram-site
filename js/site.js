@@ -184,3 +184,61 @@
 
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
+// Movimento: menu que some ao descer, elementos que aparecem, números que contam, palavra que gira
+(() => {
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.site-header');
+  const nav = document.getElementById('menu-principal');
+  let ultimo = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (!header || (nav && nav.classList.contains('is-open'))) { ultimo = y; return; }
+    if (y > 140 && y > ultimo + 4) header.classList.add('is-oculto');
+    else if (y < ultimo - 4 || y < 140) header.classList.remove('is-oculto');
+    ultimo = y;
+  }, { passive: true });
+  header && header.addEventListener('focusin', () => header.classList.remove('is-oculto'));
+
+  // números
+  const fmt = (n) => n.toLocaleString('pt-BR');
+  const conta = (el) => {
+    const alvo = +el.dataset.conta; if (reduz) { el.textContent = fmt(alvo); return; }
+    const t0 = performance.now(), dur = 1600;
+    const passo = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(alvo * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(passo); };
+    el.textContent = '0'; requestAnimationFrame(passo);
+  };
+  const nums = document.querySelectorAll('[data-conta]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { conta(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+    nums.forEach((n) => io.observe(n));
+  }
+
+  // palavra que gira
+  document.querySelectorAll('[data-gira]').forEach((el) => {
+    const ps = el.dataset.gira.split('|'); let i = 0; if (reduz || ps.length < 2) return;
+    setInterval(() => { el.classList.add('is-troca'); setTimeout(() => { i = (i + 1) % ps.length; el.textContent = ps[i]; el.classList.remove('is-troca'); }, 450); }, 2600);
+  });
+
+  // aparecer ao rolar
+  if (reduz || !('IntersectionObserver' in window)) return;
+  const sel = [
+    'main h1', 'main h2', 'main .eyebrow', 'main .kicker', 'main .lead', 'main .closing', 'main .hero-lead', 'main .hero-copy .btn', 'main .hero-themes',
+    'main .discovery figure', 'main .pathway', 'main .na-rede__card', 'main .guardias figure', 'main .story', 'main .v2-card', 'main .v2-foto', 'main .v2-passo',
+    'main .v2-trilha', 'main .v2-perfil', 'main figure', 'main .about-photo', 'main .multiply-photo', 'main .network-media', 'main .v2-sec p'
+  ].join(',');
+  const els = [...document.querySelectorAll(sel)].filter((el, i, a) => !a.some((o) => o !== el && o.contains(el) && o.matches(sel)));
+  document.documentElement.classList.add('mov');
+  const grupos = new Map();
+  els.forEach((el) => {
+    el.classList.add('mv');
+    if (el.matches('.about-photo, .multiply-photo, .network-media')) el.classList.add('mv--zoom');
+    const pai = el.parentElement; const n = grupos.get(pai) || 0; grupos.set(pai, n + 1);
+    el.style.setProperty('--mv-d', `${Math.min(n, 5) * 0.09}s`);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .92) el.classList.add('is-vis'); io.observe(el); });
+  const fundo = () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 300) els.forEach((el) => el.classList.add('is-vis')); };
+  window.addEventListener('scroll', fundo, { passive: true });
+  setTimeout(() => els.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-vis'); }), 1500);
+})();

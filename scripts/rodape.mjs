@@ -43,13 +43,19 @@ ${f.columns.map((c) => `        <nav aria-label="${esc(c.title)}"><h3>${esc(c.ti
         <ul>${f.support.logos.map((l) => `<li><img src="${url(l.src)}" alt="${esc(l.alt)}" loading="lazy" /></li>`).join('')}</ul>
         <p>${esc(f.support.text)}</p>
       </section>
-      ${deco(f.art.roots, 'rp-raiz')}
       <div class="rp-fim">
-        <div><p>${esc(f.realization)}</p><p>${esc(f.company)}</p><p>© <span data-year>2026</span> ${esc(f.copyright)}</p></div>
+        <div class="rp-real">
+          <p class="rp-real__t">Realização</p>
+          <p class="rp-real__logos"><img src="/assets/v2/logos/ibiete-branco.webp" alt="Instituto Ibietê" loading="lazy" /><img src="/assets/v2/logos/shivashakti.webp" alt="ShivaShakti" loading="lazy" /></p>
+          <p>${esc(f.company)}</p>
+          <p>© <span data-year>2026</span> ${esc(f.copyright)}</p>
+        </div>
+        <div class="rp-meio">
+          <p class="rp-aviso">${esc(f.notice)}</p>
+          <p class="rp-legal">${f.legal.map(link).join('')}</p>
+        </div>
         <p class="rp-sign">${deco(f.art.sprout)}<span>${f.sign.map((s) => `<span>${esc(s)}</span>`).join('')}</span></p>
       </div>
-      <p class="rp-aviso">${esc(f.notice)}</p>
-      <p class="rp-legal">${f.legal.map(link).join('')}</p>
       <p class="rp-selo">Site gerenciado por <a href="https://naiian.one" target="_blank" rel="noopener">NAIIAN ONE</a></p>
     </div>
   </footer>`;

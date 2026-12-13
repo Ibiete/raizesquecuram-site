@@ -200,3 +200,52 @@ img[src*="/v2/plantas/div-"] { filter: none !important; opacity: 1 !important; }
 .about-photo img { width: 100%; margin: 0; aspect-ratio: 1 / 1.05; object-fit: cover;
   -webkit-mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat; mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat; }
 .story__photo img { object-position: 50% 30%; }
+
+/* ───── rodapé: fim em três colunas (realização · aviso · lema), sem a raiz */
+.rp-fim { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: 28px 48px; margin-top: 34px; padding-top: 28px; border-top: 1px solid #d6a24f55; font-size: 15px; line-height: 1.45; }
+.rp-fim p { margin: 0; }
+.rp-real__t { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; margin-bottom: 10px !important; }
+.rp-real__logos { display: flex; align-items: center; gap: 22px; margin-bottom: 12px !important; }
+.rp-real__logos img { height: 52px; width: auto; }
+.rp-real p:not(.rp-real__t):not(.rp-real__logos) { font-size: 13.5px; opacity: .85; }
+.rp-meio { text-align: center; padding-inline: 10px; border-inline: 1px solid #d6a24f33; }
+.rp .rp-meio .rp-aviso { margin: 0; font-size: 15px; }
+.rp .rp-meio .rp-legal { margin-top: 12px; }
+.rp-fim .rp-sign { justify-self: end; }
+@media (max-width: 900px) {
+  .rp-fim { grid-template-columns: 1fr; text-align: center; }
+  .rp-real__logos { justify-content: center; }
+  .rp-meio { border-inline: 0; padding: 18px 0; border-block: 1px solid #d6a24f33; }
+  .rp-fim .rp-sign { justify-self: center; }
+}
+
+/* ───── início: Dentro da rede (números que contam) */
+.na-rede { padding: clamp(60px, 7vw, 100px) 0; }
+.na-rede__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: 38px; }
+.na-rede__card { background: #fbf6ea; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 26px #4a301f1f; display: flex; flex-direction: column; text-align: center; transition: transform .35s ease, box-shadow .35s ease; }
+.na-rede__card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px #4a301f2e; }
+.na-rede__card img { width: 100%; aspect-ratio: 4 / 2.6; object-fit: cover; }
+.na-rede__num { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(42px, 4.4vw, 62px); line-height: 1; color: var(--terra, #9a3f1c); }
+.na-rede__num b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.na-rede__card h3 { margin: 6px 16px 10px; font-size: clamp(18px, 1.5vw, 21px); color: var(--forest); font-style: italic; font-weight: 500; }
+.na-rede__card p:last-child { margin: 0 20px 24px; font-size: 15.5px; line-height: 1.5; }
+.na-rede__cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+@media (max-width: 980px) { .na-rede__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .na-rede__grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
+
+/* ───── movimento: menu que some ao descer e volta ao subir */
+.site-header { transition: transform .35s ease, box-shadow .3s ease; will-change: transform; }
+.site-header.is-oculto { transform: translateY(calc(-100% - 30px)); }
+/* aparecer ao rolar (só com JS ligado e sem "reduzir movimento") */
+html.mov .mv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--mv-d, 0s); }
+html.mov .mv--esq { transform: translateX(-34px); }
+html.mov .mv--dir { transform: translateX(34px); }
+html.mov .mv--zoom { transform: scale(.94); }
+html.mov .mv.is-vis { opacity: 1; transform: none; }
+/* palavra que gira */
+[data-gira] { display: inline-block; transition: opacity .45s ease, transform .45s ease, filter .45s ease; }
+[data-gira].is-troca { opacity: 0; transform: translateY(.35em); filter: blur(3px); }
+/* plantas decorativas balançam devagar */
+@keyframes balanca { 0%, 100% { rotate: 0deg; } 50% { rotate: 2.2deg; } }
+html.mov :is(.deco, .pathway__deco, .v2-planta) { animation: balanca 7s ease-in-out infinite; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .site-header.is-oculto { transform: none; } }
