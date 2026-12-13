@@ -356,3 +356,44 @@ html.mov .v2-arranjo { animation: none; }
 .v2-card__perfil { display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: #3e6a34; border-radius: 999px; padding: 3px 12px; margin: 4px auto 2px; }
 .v2-cards > .v2-card:nth-child(1) .v2-card__perfil { background: #b4532a; }
 .v2-cards > .v2-card:nth-child(3) .v2-card__perfil { background: #8a6116; }
+
+/* ───── rodada 3 (13/12): mockups reais no "do lado de dentro" */
+.na-rede__card img.na-rede__tela.na-rede__mock { aspect-ratio: 1200 / 780; object-fit: contain; object-position: center; border-bottom: 0; background: radial-gradient(ellipse at 50% 60%, #efe3c8 0%, #fbf6ea 70%); padding: 14px 10px 0; }
+.na-rede__card:hover img.na-rede__mock { transform: none; }
+
+/* sete trilhas no Aprender: 4 + 3 centralizadas */
+.v2-trilhas { display: flex; flex-wrap: wrap; justify-content: center; }
+.v2-trilhas > .v2-trilha { flex: 0 0 calc((100% - 3 * clamp(16px, 2vw, 24px)) / 4); }
+@media (max-width: 1000px) { .v2-trilhas > .v2-trilha { flex-basis: calc((100% - clamp(16px, 2vw, 24px)) / 2); } }
+@media (max-width: 560px) { .v2-trilhas > .v2-trilha { flex-basis: 100%; } }
+
+/* "Um país inteiro de saberes": três boxes (descobrir, agente, multiplicador) centralizados embaixo */
+.network-grid { grid-template-areas: "copy visual" "cards cards"; }
+.network-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 1080px; justify-self: center; margin-top: 8px; }
+.network-cards .paper-card { display: flex; flex-direction: column; }
+.network-cards .paper-card .btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 980px) { .network-grid { grid-template-areas: "copy" "visual" "cards"; } }
+@media (max-width: 760px) { .network-cards { grid-template-columns: 1fr; max-width: 520px; } }
+.network-cards .paper-card p { max-width: none; }
+
+/* blog: fundo de papel, arranjo no topo do índice e chamada para publicar */
+main.bp-main { background: var(--paper) url("/assets/papel.webp") center top / 1600px auto repeat; }
+.bp-hero { position: relative; overflow: hidden; }
+.bp-hero__arte { position: absolute; right: max(-40px, calc(50% - 760px)); bottom: 6px; width: clamp(240px, 26vw, 400px); pointer-events: none; filter: drop-shadow(0 12px 14px #3f1d1026); z-index: 0; }
+.bp-hero .wrap { position: relative; z-index: 1; }
+@media (min-width: 1101px) { .bp-main .bp-hero .lead, .bp-main .bp-hero h1 { max-width: min(760px, 62%); } }
+@media (max-width: 1100px) { .bp-hero__arte { position: static; display: block; width: min(300px, 70%); margin: 0 auto -6px; } }
+.bp-cta.bp-cta--sem-arte { grid-template-columns: minmax(0, 1fr); text-align: left; }
+
+/* transição verde → terracota na página inicial: a foto do bloco verde some suave embaixo, sem corte reto */
+@media (min-width: 961px) {
+  .multiply-photo img { -webkit-mask-image: radial-gradient(ellipse 78% 64% at 62% 44%, #000 50%, transparent 82%); mask-image: radial-gradient(ellipse 78% 64% at 62% 44%, #000 50%, transparent 82%); }
+}
+
+/* grades de três cards (depois que saiu o quarto): em telas médias ficam 2 + 1 centralizado, sem buraco */
+@media (max-width: 1000px) and (min-width: 561px) {
+  .v2-cards[style*="--cols:3"] { display: flex; flex-wrap: wrap; justify-content: center; }
+  .v2-cards[style*="--cols:3"] > * { flex: 0 0 calc((100% - clamp(16px, 2vw, 24px)) / 2); }
+}
+.v2 :is(.v2-sec--verde, .v2-sec--terra) .v2-trilha h3 { color: var(--brown); }
+.v2 .v2-trilha > p.v2-trilha__pf { margin: -2px 10px 8px; font: italic 500 16px/1.2 var(--serif); color: #8a6116; }
