@@ -1,126 +1,182 @@
-/* Estilo v2 (Raiz Viva Institucional, aprovado em 13/12/2026)
-   - verde escuro mais claro (verde mata #2F4A2A, em aquarela)
-   - blocos de cor entram em onda, com borda de aquarela (nada de corte reto)
-   - fotos com moldura craquelada
-   Carregado depois de site.css / internas.css / rodape.css em todas as páginas. */
+/* Estilo v2 (Raiz Viva Institucional, aprovado em 13/12/2026; revisão 14/12)
+   Carregado por último em todas as páginas.
+   - papel creme sem emenda (tile 2688px com borda cruzada)
+   - verde mata e terracota em aquarela, na resolução original, sem esticar
+   - menu com borda de papel rasgado
+   - blocos de cor entram em onda; dois blocos de cor seguidos se encaixam sem faixa de papel no meio */
 :root {
-  --night: #2f4a2a;
-  --night-2: #263d24;
-  --forest: #2f4a2a;
-  --mata: #2f4a2a;
-  --terracota: #833405;
-  --rq-green: #2f4a2a;
-  --rq-terra: #833405;
-  --onda-h: clamp(44px, 6vw, 100px);
-  --fundo-verde: #2f4a2a url("/assets/v2/fundos/fundo-verde.webp") center / cover;
-  --fundo-terra: #833405 url("/assets/v2/fundos/fundo-terracota.webp") center / cover;
+  --night: #284024;
+  --night-2: #223820;
+  --forest: #2c4527;
+  --mata: #284024;
+  --rq-green: #284024;
+  --rq-terra: #863a18;
+  --header-h: 112px;
+  --onda-h: clamp(40px, 5vw, 86px);
+  --papel: #f4ecd9 url("/assets/v2/fundos/fundo-papel.webp") center top / 1600px auto repeat;
+  --fundo-verde: #284024 url("/assets/v2/fundos/fundo-verde.webp") center top / 1600px auto repeat;
+  --fundo-terra: #863a18 url("/assets/v2/fundos/fundo-terracota.webp") center top / 1600px auto repeat;
 }
 
-/* ───── fundos em aquarela */
-.multiply, .partners, .rq-principles { background: var(--fundo-verde); }
-.about, .rq-value, .rq-journey { background: var(--fundo-terra); background-blend-mode: normal; }
-.rq-int { background: transparent; }
-.rq-int .rq-green { background: var(--fundo-verde); }
-.rq-int .rq-terra { background: var(--fundo-terra); }
-.rq-int .rq-green::before, .rq-int .rq-terra::before { display: none; }
+/* ───── fundos */
+body { background: var(--papel); }
+.form-dialog { background: #faf4e8 url("/assets/v2/fundos/fundo-papel.webp") center / 1600px auto; }
+.multiply, .partners, .rq-principles, .rq-int .rq-green, .v2-sec--verde { background: var(--fundo-verde); color: #f1e8d4; }
+.about, .rq-value, .rq-journey, .rq-int .rq-terra, .v2-sec--terra { background: var(--fundo-terra); color: #f7ead6; }
+.rq-int, .rq-int .rq-section:not(.rq-green):not(.rq-terra) { background: transparent; }
+.rq-int .rq-section::before { display: none; }
 .rp { --rp-bg: var(--fundo-verde); }
 
-/* ───── transição em onda: o bloco de cor é recortado em cima e embaixo */
+/* ───── menu: papel com borda rasgada, logo com respiro */
+.site-header {
+  background: var(--papel); backdrop-filter: none;
+  filter: drop-shadow(0 5px 7px #3b291b2e);
+  box-shadow: none !important;
+}
+.site-header::before, .site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none;
+  -webkit-mask: url("/assets/v2/molduras/rasgo-papel.webp") left top / 2400px 100% repeat-x;
+  mask: url("/assets/v2/molduras/rasgo-papel.webp") left top / 2400px 100% repeat-x;
+}
+.site-header::before { background: #fbf7ee; top: calc(100% + 3px); -webkit-mask-image: url("/assets/v2/molduras/rasgo-fibra.webp"); mask-image: url("/assets/v2/molduras/rasgo-fibra.webp"); }
+.site-header::after { background: var(--papel); margin-top: -1px; }
+.header-inner { min-height: var(--header-h); padding-block: 16px 4px; }
+.brand { display: block; padding: 4px 0; }
+.brand img { width: clamp(180px, 15vw, 224px); }
+.main-nav a { font-size: 18.5px; }
+.main-nav a.btn { font-size: 18px; }
+
+/* ───── ondas: o bloco de cor é recortado em cima e embaixo */
 .multiply, .about, .partners, .rq-value, .rq-principles, .rq-journey,
-.rq-int .rq-green, .rq-int .rq-terra, .rp {
+.rq-int .rq-green, .rq-int .rq-terra, .v2-sec--verde, .v2-sec--terra, .rp {
   --onda-topo: url("/assets/v2/ondas/onda2-topo.webp");
   --onda-base: url("/assets/v2/ondas/onda1-base.webp");
-  -webkit-mask-image: var(--onda-topo), linear-gradient(#000 0 0), var(--onda-base);
+  --m-topo: var(--onda-topo);
+  --m-base: var(--onda-base);
+  -webkit-mask-image: var(--m-topo), linear-gradient(#000 0 0), var(--m-base);
   -webkit-mask-size: 100% var(--onda-h), 100% calc(100% - 2 * var(--onda-h) + 4px), 100% var(--onda-h);
   -webkit-mask-position: top, center, bottom;
   -webkit-mask-repeat: no-repeat;
-  mask-image: var(--onda-topo), linear-gradient(#000 0 0), var(--onda-base);
+  mask-image: var(--m-topo), linear-gradient(#000 0 0), var(--m-base);
   mask-size: 100% var(--onda-h), 100% calc(100% - 2 * var(--onda-h) + 4px), 100% var(--onda-h);
   mask-position: top, center, bottom;
   mask-repeat: no-repeat;
-  padding-top: calc(var(--onda-h) + clamp(40px, 5vw, 80px));
-  padding-bottom: calc(var(--onda-h) + clamp(40px, 5vw, 80px));
+  padding-top: calc(var(--onda-h) + clamp(44px, 5vw, 84px));
+  padding-bottom: calc(var(--onda-h) + clamp(44px, 5vw, 84px));
 }
-.about, .rq-principles, .rq-int .rq-terra { --onda-topo: url("/assets/v2/ondas/onda3-topo.webp"); --onda-base: url("/assets/v2/ondas/onda2-base.webp"); }
+.about, .rq-principles, .rq-int .rq-terra, .v2-sec--terra { --onda-topo: url("/assets/v2/ondas/onda3-topo.webp"); --onda-base: url("/assets/v2/ondas/onda2-base.webp"); }
 .partners, .rq-journey { --onda-topo: url("/assets/v2/ondas/onda1-topo.webp"); --onda-base: url("/assets/v2/ondas/onda3-base.webp"); }
-/* blocos de cor seguidos: encosta um no outro, a onda do de baixo desenha a passagem */
-/* rodapé: só a onda de cima */
+/* bloco de cor seguido de outro bloco de cor: o de cima termina reto e o de baixo entra por cima dele com a onda,
+   sem faixa de papel entre os dois */
+:is(.multiply, .about, .partners, .rq-value, .rq-principles, .rq-journey, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra):has(+ :is(.multiply, .about, .partners, .rq-value, .rq-principles, .rq-journey, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra)) {
+  --m-base: linear-gradient(#000 0 0);
+}
+:is(.multiply, .about, .partners, .rq-value, .rq-principles, .rq-journey, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra) + :is(.multiply, .about, .partners, .rq-value, .rq-principles, .rq-journey, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra) {
+  margin-top: calc(-1 * var(--onda-h) - 2px); z-index: 1;
+}
+/* rodapé: só a onda de cima; se a página termina num bloco de cor, o rodapé encaixa nele */
 .rp {
-  -webkit-mask-image: var(--onda-topo), linear-gradient(#000 0 0);
+  -webkit-mask-image: var(--m-topo), linear-gradient(#000 0 0);
   -webkit-mask-size: 100% var(--onda-h), 100% calc(100% - var(--onda-h) + 2px);
   -webkit-mask-position: top, bottom;
-  mask-image: var(--onda-topo), linear-gradient(#000 0 0);
+  mask-image: var(--m-topo), linear-gradient(#000 0 0);
   mask-size: 100% var(--onda-h), 100% calc(100% - var(--onda-h) + 2px);
   mask-position: top, bottom;
   padding-bottom: 26px;
-  margin-top: 0;
 }
-main:has(> .partners:last-child) + .rp, main:has(> .rq-section.rq-green:last-child) + .rp { margin-top: calc(-1 * var(--onda-h) + 8px); }
-/* a foto que ocupa metade do bloco verde não pode passar da onda */
+main > section:is(.partners, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra):last-of-type { --m-base: linear-gradient(#000 0 0); }
+main:has(> section:is(.partners, .rq-green, .rq-terra, .v2-sec--verde, .v2-sec--terra):last-of-type) + .rp { margin-top: calc(-1 * var(--onda-h) - 2px); position: relative; z-index: 1; }
+/* a foto que ocupa metade do bloco verde da página inicial respeita a onda */
 .multiply-photo { inset: var(--onda-h) 0 var(--onda-h) 44%; }
 
-/* ───── moldura craquelada nas fotos */
-.foto-craq, .discovery img, .rq-polaroid img, .rq-path img, .rq-stack img:not(.deco),
-.rq-int .rq-collage img, .rq-int .rq-photo-stack img, .rq-int .rq-image-card:not(.rq-trilha) img,
-.rq-int .rq-feature-photo {
+/* ───── moldura craquelada nas fotos da página inicial e do projeto */
+.discovery img, .rq-polaroid img, .rq-path img, .rq-stack img:not(.deco) {
   -webkit-mask: url("/assets/v2/molduras/craq-h.webp") center / 100% 100% no-repeat;
   mask: url("/assets/v2/molduras/craq-h.webp") center / 100% 100% no-repeat;
   border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
 }
-.foto-craq--v, .rq-person img, .rq-int .rq-strip-models img, .rq-int .rq-hero-portraits img, .rq-int .rq-feature-photo.organic {
-  -webkit-mask: url("/assets/v2/molduras/craq-v.webp") center / 100% 100% no-repeat;
-  mask: url("/assets/v2/molduras/craq-v.webp") center / 100% 100% no-repeat;
-  border-radius: 0 !important; border: 0 !important; box-shadow: none !important;
-}
-.rq-int .rq-person img, .rq-int .rq-profile-head img {
+.rq-person img {
   -webkit-mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat;
   mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat;
   border-radius: 0 !important;
 }
-/* borda envelhecida por cima da foto (como na referência do bloco inicial) */
-.discovery figure, .rq-polaroid, .rq-path { position: relative; }
-.discovery figure::before, .rq-polaroid::before {
+.discovery figure, .rq-polaroid { position: relative; }
+.discovery figure::before {
   content: ""; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 16 / 10.5; z-index: 1; pointer-events: none;
   background: url("/assets/v2/molduras/craq-h-borda.webp") center / 100% 100% no-repeat; opacity: .7;
 }
-.rq-polaroid { background: none; padding: 0; box-shadow: none; }
-.rq-polaroid::before { aspect-ratio: 4 / 3.1; }
-.rq-polaroid--a, .rq-polaroid--b, .rq-polaroid--c { transform: none; }
-.rq-int .rq-collage figure { padding: 0; background: none; box-shadow: none; transform: none !important; }
-.rq-int .rq-photo-stack img { transform: none !important; }
+.rq-polaroid { background: none; padding: 0; box-shadow: none; transform: none !important; }
 .rq-stack img:not(.deco) { transform: none; }
 
 /* ───── ícones: famílias do guia */
-.areas span { background: none; width: 84px; height: 84px; }
-.areas img { width: 84px; height: 84px; }
-.hero-themes img { width: 30px; height: 30px; }
+.areas span { background: none; width: 92px; height: 92px; }
+.areas img { width: 92px; height: 92px; }
+.hero-themes img { width: 40px; height: 40px; }
 .join-card img { height: 120px; }
 .rq-means span { border: 0; }
-.rq-means img { width: 64px; height: 64px; }
-.board-card img { height: 64px; width: 64px; opacity: 1; }
-.board-card--sm img { height: 44px; width: 44px; }
-.board-card--sm { padding-left: 56px; }
+.rq-means img { width: 72px; height: 72px; }
 
-/* ───── marcas pequenas e divisórias com planta real */
+/* ───── marcas pequenas com planta real */
 .discovery figcaption::after { background: url("/assets/v2/plantas/broto.webp") center / 18px auto no-repeat, linear-gradient(var(--line), var(--line)) left 50% / 44px 1px no-repeat, linear-gradient(var(--line), var(--line)) right 50% / 44px 1px no-repeat; }
 .festival-tagline { background-image: url("/assets/v2/plantas/broto.webp"); }
 .hero-themes__mark { background: transparent; }
-.gold-rule { width: min(100%, 340px); opacity: 1; }
+.gold-rule { width: min(100%, 340px); opacity: 1; filter: none; }
 .partners-foot .gold-rule { margin-inline: auto; }
-.deco-mult-a, .deco-mult-b, .deco-part-tl, .deco-part-bl { opacity: .85; transform: none; }
+.deco-mult-a, .deco-mult-b, .deco-part-tl, .deco-part-bl { opacity: .9; transform: none; }
 .deco-mult-a { left: -60px; bottom: calc(var(--onda-h) + 10px); width: clamp(110px, 10vw, 160px); opacity: .7; }
 .deco-mult-b { right: -20px; bottom: calc(var(--onda-h) - 20px); }
 .deco-part-tl { top: var(--onda-h); }
 .deco-part-tr { top: calc(var(--onda-h) - 30px); }
 .deco-part-br, .deco-part-bl { bottom: calc(var(--onda-h) - 20px); }
-.paper-card__deco { opacity: .8; }
+.paper-card__deco { opacity: .85; }
 .pathway__deco { width: 90px; opacity: .9; }
+img[src*="/v2/plantas/div-"] { filter: none !important; opacity: 1 !important; }
 
-/* ícones novos (webp com respiro) nas páginas internas */
-.rq-int img[src*="/v2/icones/dourado/"] { width: 52px !important; height: 52px !important; }
-.rq-int img[src*="/v2/icones/linha-"] { width: 44px !important; height: 44px !important; }
-
-@media (max-width: 720px) {
-  :root { --onda-h: 36px; }
-  .deco-mult-a, .deco-part-tl, .deco-part-bl { display: none; }
+/* ───── bloco Realização / Rede / Apoio (página inicial) com logos */
+.board-logos { display: grid; gap: 14px; }
+.board-logos__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+.board-logo {
+  display: grid; place-items: center; align-content: center; min-height: 124px; padding: 18px 16px; border-radius: 14px;
+  background: #ffffff0c; border: 1px solid #d6a24f55; text-decoration: none;
+  transition: background .2s, border-color .2s;
 }
+.board-logo:hover { background: #ffffff17; border-color: #d6a24f99; }
+.board-logo img { max-width: 100%; max-height: 78px; width: auto; height: auto; object-fit: contain; }
+.board-logo--raizes { min-height: 176px; }
+.board-logo--raizes img { max-height: 140px; }
+.board-logo small { display: block; margin-top: 10px; font-family: var(--serif); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; color: var(--gold-soft); text-align: center; }
+.board-apoio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.board-apoio span { display: grid; place-items: center; gap: 8px; text-align: center; padding: 16px 10px; border-radius: 14px; border: 1px dashed #d6a24f66; font-family: var(--serif); font-size: 17px; line-height: 1.2; color: #efe6d2; }
+.board-apoio img { width: 54px; height: 54px; }
+
+@media (max-width: 900px) {
+  :root { --header-h: 84px; }
+  .header-inner { padding-block: 8px 2px; }
+  .site-header::before, .site-header::after { height: 22px; }
+}
+@media (max-width: 720px) {
+  :root { --onda-h: 34px; }
+  .deco-mult-a, .deco-part-tl, .deco-part-bl { display: none; }
+  .board-logos__row, .board-apoio { grid-template-columns: 1fr 1fr; }
+}
+
+/* ───── rodapé: quadro "Apoio" vira um pedaço de papel rasgado (não um bloco branco) */
+.rp-apoio {
+  background: var(--papel); border-radius: 0; padding: 50px 30px 48px; color: #3b3a36;
+  -webkit-mask-image: url("/assets/v2/molduras/rasgo-topo.webp"), linear-gradient(#000 0 0), url("/assets/v2/molduras/rasgo-papel.webp");
+  -webkit-mask-size: 2400px 30px, 100% calc(100% - 58px), 2400px 30px;
+  -webkit-mask-position: left top, center, right bottom;
+  -webkit-mask-repeat: repeat-x, no-repeat, repeat-x;
+  mask-image: url("/assets/v2/molduras/rasgo-topo.webp"), linear-gradient(#000 0 0), url("/assets/v2/molduras/rasgo-papel.webp");
+  mask-size: 2400px 30px, 100% calc(100% - 58px), 2400px 30px;
+  mask-position: left top, center, right bottom;
+  mask-repeat: repeat-x, no-repeat, repeat-x;
+}
+
+/* ───── plantas inteiras no lugar dos cantos cortados (página inicial) */
+.deco-fest-esq { left: 2%; bottom: 30px; width: clamp(90px, 8vw, 140px); top: auto; transform: none; }
+.deco-fest-dir { right: 3%; bottom: 30px; width: clamp(80px, 7vw, 120px); top: auto; transform: rotate(6deg); }
+.deco-mult-b { right: 3%; bottom: calc(var(--onda-h) + 20px); width: clamp(100px, 9vw, 150px); }
+.deco-join-tl { left: -30px; top: 30px; width: clamp(150px, 14vw, 230px); transform: rotate(-14deg); }
+.deco-join-bl { left: 3%; bottom: 30px; width: clamp(90px, 8vw, 130px); top: auto; transform: none; }
+.deco-join-br { right: 3%; bottom: 30px; width: clamp(80px, 7vw, 120px); top: auto; transform: rotate(-6deg); }
