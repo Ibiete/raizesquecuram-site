@@ -254,10 +254,10 @@ html.mov :is(.deco, .pathway__deco, .v2-planta) { animation: balanca 7s ease-in-
 /* 69 · capa: chamada para a rede e temas maiores */
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .hero-ctas__nota { margin: 10px 0 0; font-size: 15px; font-style: italic; color: var(--muted); }
-.hero-themes { max-width: 640px; }
-.hero-themes ul { gap: 22px; }
+.hero-themes { max-width: 560px; }
+.hero-themes ul { gap: 16px; }
 @media (min-width: 901px) { .hero-themes ul { flex-wrap: nowrap; } }
-.hero-themes li { font-size: 15.5px; max-width: 200px; gap: 12px; letter-spacing: .07em; }
+.hero-themes li { font-size: 15.5px; max-width: 180px; gap: 10px; letter-spacing: .05em; }
 .hero-themes img { width: 52px; height: 52px; }
 
 /* 71 · palavra escrita letra a letra, com cursor */
