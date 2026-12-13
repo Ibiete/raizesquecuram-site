@@ -180,3 +180,23 @@ img[src*="/v2/plantas/div-"] { filter: none !important; opacity: 1 !important; }
 .deco-join-tl { left: -30px; top: 30px; width: clamp(150px, 14vw, 230px); transform: rotate(-14deg); }
 .deco-join-bl { left: 3%; bottom: 30px; width: clamp(90px, 8vw, 130px); top: auto; transform: none; }
 .deco-join-br { right: 3%; bottom: 30px; width: clamp(80px, 7vw, 120px); top: auto; transform: rotate(-6deg); }
+
+/* ───── página inicial: ajustes de 14/12 (fotos reais, plantas, raízes) */
+.pathway > img:first-child { aspect-ratio: 900 / 490; object-fit: cover; }
+.pathway__deco { width: auto; height: 118px; right: 10px; bottom: 6px; opacity: 1; }
+.pathway__deco--lavanda { height: 112px; transform: rotate(10deg); }
+.pathway__body { padding-right: 70px; }
+/* faixa de raízes entre blocos: inteira e esmaecendo nas bordas, sem corte reto */
+.pathways-raizes { height: auto; object-fit: contain; margin: 10px 0 -20px; opacity: .8;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 55%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, #000 55%, transparent); mask-composite: intersect; }
+/* retratos da rede: fotos reais com legenda */
+.guardias { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.guardias figure { margin: 0; background: #fbf5e9; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 18px #4a301f26; }
+.guardias img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; display: block; }
+.guardias figcaption { font: italic 13.5px/1.2 var(--serif); text-align: center; color: var(--ink); padding: 8px 4px 10px; min-height: 3.3em; }
+@media (max-width: 720px) { .guardias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* foto do bloco "Conheça o projeto": recorte orgânico */
+.about-photo img { width: 100%; margin: 0; aspect-ratio: 1 / 1.05; object-fit: cover;
+  -webkit-mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat; mask: url("/assets/v2/molduras/oval.webp") center / 100% 100% no-repeat; }
+.story__photo img { object-position: 50% 30%; }
