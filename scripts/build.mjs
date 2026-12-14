@@ -14,7 +14,7 @@ if (ga && !/^G-[A-Z0-9]+$/.test(ga)) throw new Error('googleAnalytics em src/con
 const medicao = ga ? `    <h2 id="medicao">Medição de visitas</h2>
     <p>Se você aceitar, usamos o Google Analytics para saber quantas pessoas visitam o site e quais páginas ajudam mais. Ele usa cookies e envia ao Google dados da visita. Se recusar, nada disso é carregado. <button type="button" class="btn btn-ghost btn-sm" data-medicao>Mudar minha escolha</button></p>` : '';
 const parts = { medicao, header: partial('header'), footer: rodape(root), 'form-dialog': partial('form-dialog') };
-const ASSET_VERSION = process.env.ASSET_VERSION || '10';
+const ASSET_VERSION = process.env.ASSET_VERSION || '11';
 
 const paginas = [];
 // páginas de src/pages e de uma subpasta (src/pages/blog/<slug>.html → /blog/<slug>/)
